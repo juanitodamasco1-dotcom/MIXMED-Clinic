@@ -1,4 +1,4 @@
-import { readJson, InputError } from "@/lib/validation";
+import { readJson, InputError, emailAddress } from "@/lib/validation";
 import { NextResponse } from "next/server";
 import type { ResultSetHeader, RowDataPacket } from "@/lib/db";
 import { createAdminSession, getAuthenticatedStaff, replacePasswordAndRevokeSessions } from "@/lib/auth";
@@ -21,6 +21,7 @@ export async function POST(request: Request) {
     if (limited) return limited;
 
     const body = await readJson(request);
+    const email = emailAddress(body.email);
     const fullName = String(body?.fullName ?? "").trim();
     const staffTitle = String(body?.staffTitle ?? "Clinic Physician").trim() || "Clinic Staff";
     const password = String(body?.password ?? "");
@@ -34,12 +35,12 @@ export async function POST(request: Request) {
 
     const { pool } = await getDb();
     const [existing] = await pool.query<RowDataPacket[]>(
-      "SELECT id FROM clinic.users WHERE LOWER(full_name) = LOWER(?) AND role = 'admin' LIMIT 1",
-      [fullName]
+      "SELECT id FROM clinic.users WHERE LOWER(email) = ? AND role = 'admin' LIMIT 1",
+      [email]
     );
     if (existing.length > 0) {
       return NextResponse.json(
-        { error: "A staff account with that name already exists." },
+        { error: "A staff account with that email address already exists." },
         { status: 409 }
       );
     }
@@ -48,9 +49,9 @@ export async function POST(request: Request) {
     try {
       await connection.beginTransaction();
       const [created] = await connection.execute<ResultSetHeader>(
-        `INSERT INTO clinic.users (full_name, password_hash, role, staff_title)
-         VALUES (?, ?, 'admin', ?)`,
-        [fullName, hashPassword(password), staffTitle]
+        `INSERT INTO clinic.users (full_name, email, password_hash, role, staff_title)
+         VALUES (?, ?, ?, 'admin', ?)`,
+        [fullName, email, hashPassword(password), staffTitle]
       );
       await auditEvent({ actorId: staff.id, action: "staff.create", resourceType: "user", resourceId: created.insertId }, connection);
       await connection.commit();
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     if (error instanceof InputError) return NextResponse.json({ error: error.message }, { status: error.status });
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "23505" && "constraint" in error && error.constraint === "uq_users_email_role") return NextResponse.json({ error: "A staff account with that email address already exists." }, { status: 409 });
     console.error("Staff account creation failed unexpectedly.");
     return NextResponse.json({ error: "Failed to create staff account." }, { status: 500 });
   }

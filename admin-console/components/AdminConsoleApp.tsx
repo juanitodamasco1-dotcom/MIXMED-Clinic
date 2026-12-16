@@ -117,7 +117,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
   } | null>(null);
 
   // Login form
-  const [staffName, setStaffName] = useState("");
+  const [staffEmail, setStaffEmail] = useState("");
   const [staffPassword, setStaffPassword] = useState("");
   const [resetPatientId, setResetPatientId] = useState("");
   const [resetManagerPassword, setResetManagerPassword] = useState("");
@@ -160,6 +160,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
 
   // Staff settings
   const [newStaffName, setNewStaffName] = useState("");
+  const [newStaffEmail, setNewStaffEmail] = useState("");
   const [newStaffTitle, setNewStaffTitle] = useState("Attending Physician");
   const [newStaffPassword, setNewStaffPassword] = useState("");
   const [currPass, setCurrPass] = useState("");
@@ -255,7 +256,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName: staffName, password: staffPassword }),
+        body: JSON.stringify({ email: staffEmail, password: staffPassword }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -482,6 +483,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: newStaffName,
+          email: newStaffEmail,
           staffTitle: newStaffTitle,
           password: newStaffPassword,
         }),
@@ -492,6 +494,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
         return;
       }
       setNewStaffName("");
+      setNewStaffEmail("");
       setNewStaffPassword("");
       notify("success", "New staff account created!");
     } finally {
@@ -693,20 +696,20 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                     Staff Console Sign In
                   </h2>
                   <p className="text-sm text-slate-500 mt-1">
-                    Sign in with your clinic staff credentials to manage operations.
+                    Sign in with your staff email address and password.
                   </p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Staff Name
+                    Email Address
                   </label>
                   <input
-                    type="text"
+                    type="email" autoComplete="username" maxLength={254}
                     required
-                    value={staffName}
-                    onChange={(e) => setStaffName(e.target.value)}
-                    placeholder="Admin"
+                    value={staffEmail}
+                    onChange={(e) => setStaffEmail(e.target.value)}
+                    placeholder="you@gmail.com"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                   />
                 </div>
@@ -1688,6 +1691,10 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                       placeholder="e.g. Dr. Reyes"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:bg-white focus:outline-none"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Staff Email Address</label>
+                    <input type="email" required maxLength={254} autoComplete="email" value={newStaffEmail} onChange={e => setNewStaffEmail(e.target.value)} placeholder="staff@gmail.com" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">

@@ -52,12 +52,12 @@ test('PostgreSQL WASM executes exact clinic schema, adapter SQL, privileges and 
     assert.equal(result.rows[0].total, 9);
     const policies = await database.query("SELECT count(*)::integer AS total FROM pg_policies WHERE schemaname='clinic' AND policyname='server_access'");
     assert.equal(policies.rows[0].total, 9);
-    const [patient] = await pool.execute("INSERT INTO clinic.users (full_name, password_hash, role, birthdate) VALUES (?, ?, 'patient', ?)", ['Integration Patient', 'preserved-existing-hash', '2000-01-15']);
+    const [patient] = await pool.execute("INSERT INTO clinic.users (full_name, email, password_hash, role, birthdate) VALUES (?, 'integration@example.test', ?, 'patient', ?)", ['Integration Patient', 'preserved-existing-hash', '2000-01-15']);
     const [staff] = await pool.execute("INSERT INTO clinic.users (full_name, password_hash, role, can_manage_staff) VALUES (?, ?, 'admin', 1)", ['Integration Manager', 'staff-hash']);
     assert.ok(patient.insertId > 0);
     assert.ok(staff.insertId > patient.insertId);
     patientId = patient.insertId; staffId = staff.insertId;
-    await assert.rejects(pool.execute("INSERT INTO clinic.users (full_name,password_hash,role) VALUES (?,?,'patient')", ['INTEGRATION PATIENT', 'hash']), error => error.code === '23505');
+    await assert.rejects(pool.execute("INSERT INTO clinic.users (full_name,email,password_hash,role) VALUES (?,'INTEGRATION@example.test',?,'patient')", ['Different Patient', 'hash']), error => error.code === '23505');
   });
 
   for (const [portal, adapter] of adapters) {

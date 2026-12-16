@@ -47,18 +47,19 @@ async function main() {
     if (command === 'migrate') await migrate(client);
     else if (command === 'admin') {
       const name = (process.env.BOOTSTRAP_ADMIN_NAME || '').trim();
+      const email = (process.env.BOOTSTRAP_ADMIN_EMAIL || '').trim().toLowerCase();
       const password = process.env.BOOTSTRAP_ADMIN_PASSWORD || '';
-      if (!name || name.length > 120 || password.length < 12 || password.length > 128 || !password.trim()) throw Error('Set BOOTSTRAP_ADMIN_NAME and BOOTSTRAP_ADMIN_PASSWORD (12–128 characters) securely.');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name || name.length > 120 || password.length < 12 || password.length > 128 || !password.trim()) throw Error('Set BOOTSTRAP_ADMIN_EMAIL, BOOTSTRAP_ADMIN_NAME and BOOTSTRAP_ADMIN_PASSWORD (12–128 characters) securely.');
       await client.query('BEGIN');
       try {
         await client.query("SELECT pg_advisory_xact_lock(hashtext('mixmed_manager_bootstrap'))");
-        const { rows } = await client.query("SELECT id FROM clinic.users WHERE LOWER(full_name) = LOWER($1) AND role = 'admin' FOR UPDATE", [name]);
+        const { rows } = await client.query("SELECT id FROM clinic.users WHERE LOWER(email) = $1 AND role = 'admin' FOR UPDATE", [email]);
         let id;
         if (rows.length) {
           id = rows[0].id;
           await client.query('UPDATE clinic.users SET password_hash = $1, can_manage_staff = 1 WHERE id = $2', [hash(password), id]);
         } else {
-          const inserted = await client.query("INSERT INTO clinic.users (full_name, password_hash, role, staff_title, can_manage_staff) VALUES ($1, $2, 'admin', 'Clinic Manager', 1) RETURNING id", [name, hash(password)]);
+          const inserted = await client.query("INSERT INTO clinic.users (full_name, email, password_hash, role, staff_title, can_manage_staff) VALUES ($1, $2, $3, 'admin', 'Clinic Manager', 1) RETURNING id", [name, email, hash(password)]);
           id = inserted.rows[0].id;
         }
         await client.query('DELETE FROM clinic.sessions WHERE user_id = $1', [id]);

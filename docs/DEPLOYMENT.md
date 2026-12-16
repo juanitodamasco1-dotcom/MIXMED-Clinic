@@ -67,7 +67,7 @@ npm run db:migrate
 
 The first PostgreSQL security migration disables passwords matching the known seeded demo credentials, preserves patient/clinical records and revokes old sessions. It records its migration version, so a later successful rerun does not repeat that credential reset. Imported names differing only by case for the same role violate the new uniqueness constraint and must be reconciled deliberately at the source rather than silently merged.
 
-Set `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` securely, then run:
+Set `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` securely, then run:
 
 ```powershell
 npm run admin:create

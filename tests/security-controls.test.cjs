@@ -237,7 +237,7 @@ for (const portal of ['patient-portal', 'admin-console']) {
       'next/server': { NextResponse: { json: (body, options) => ({ body, status: options?.status || 200, ...options }) } },
     }, {});
     const result = await route.POST(new Request('https://clinic.example/api/auth/login', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullName: 'Existing User', password: 'legacy' }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'existing@example.test', password: 'legacy' }),
     }));
     assert.equal(result.status, 200);
     assert.equal(result.body.ok, true);

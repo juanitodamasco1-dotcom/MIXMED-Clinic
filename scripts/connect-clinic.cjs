@@ -25,10 +25,10 @@ function envText(file, values) {
 async function main() {
   let input = '';
   for await (const chunk of process.stdin) input += chunk;
-  const { databasePassword, adminName, adminPassword } = JSON.parse(input);
-  if (!databasePassword || typeof adminName !== 'string' || !adminName.trim() || adminName.trim().length > 120 ||
+  const { databasePassword, adminName, adminEmail, adminPassword } = JSON.parse(input);
+  if (typeof adminEmail !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail) || !databasePassword || typeof adminName !== 'string' || !adminName.trim() || adminName.trim().length > 120 ||
       typeof adminPassword !== 'string' || adminPassword.length < 12 || adminPassword.length > 128 || !adminPassword.trim()) {
-    throw Error('Enter a database password, admin name, and an admin password of 12-128 characters.');
+    throw Error('Enter a database password, admin email, admin name, and an admin password of 12-128 characters.');
   }
   const owner = new Client(pgOptions({ ...process.env, DATABASE_URL: connectionUrl('postgres', databasePassword, 5432) }));
   let runtime;
@@ -49,7 +49,7 @@ async function main() {
     await owner.query("ALTER ROLE mixmed_portals SET idle_in_transaction_session_timeout='20s'");
     const salt = randomBytes(16).toString('hex');
     const hash = `scrypt$${salt}$${scryptSync(adminPassword, salt, 64).toString('hex')}`;
-    const inserted = await owner.query("INSERT INTO clinic.users(full_name,password_hash,role,staff_title,can_manage_staff) VALUES ($1,$2,'admin','Clinic Manager',1) RETURNING id", [adminName.trim(), hash]);
+    const inserted = await owner.query("INSERT INTO clinic.users(full_name,email,password_hash,role,staff_title,can_manage_staff) VALUES ($1,$2,$3,'admin','Clinic Manager',1) RETURNING id", [adminName.trim(), adminEmail.trim().toLowerCase(), hash]);
     await owner.query("INSERT INTO clinic.audit_logs(actor_id,action,resource_type,resource_id) VALUES ($1,'manager.bootstrap','user',$2)", [inserted.rows[0].id, String(inserted.rows[0].id)]);
     const runtimeUrl = connectionUrl('mixmed_portals', runtimePassword, 6543);
     await owner.query('SET LOCAL ROLE mixmed_portals');

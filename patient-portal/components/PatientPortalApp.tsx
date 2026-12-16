@@ -142,11 +142,12 @@ const [authView, setAuthView] = useState<AuthView>("login");
   } | null>(null);
 
   // Login form
-  const [loginName, setLoginName] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
   // Register form
   const [regName, setRegName] = useState("");
+  const [regEmail, setRegEmail] = useState("");
   const [regBirthdate, setRegBirthdate] = useState("");
   const [regGender, setRegGender] = useState("Male");
   const [regPhone, setRegPhone] = useState("");
@@ -288,7 +289,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName: loginName, password: loginPassword }),
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -313,6 +314,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: regName,
+          email: regEmail,
           birthdate: regBirthdate,
           gender: regGender,
           phone: regPhone,
@@ -328,6 +330,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
         return;
       }
       setRegName("");
+      setRegEmail("");
       setRegBirthdate("");
       setRegPhone("");
       setRegBloodType("");
@@ -647,20 +650,20 @@ const [authView, setAuthView] = useState<AuthView>("login");
                       Patient Sign In
                     </h2>
                     <p className="text-sm text-slate-500 mt-1">
-                      Sign in with your registered full name and password.
+                      Sign in with your registered email address and password.
                     </p>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Full Name
+                      Email Address
                     </label>
                     <input
-                      type="text"
+                      type="email" autoComplete="username" maxLength={254}
                       required
-                      value={loginName}
-                      onChange={(e) => setLoginName(e.target.value)}
-                      placeholder="e.g. Demo Patient"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="you@gmail.com"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                     />
                   </div>
@@ -715,6 +718,12 @@ const [authView, setAuthView] = useState<AuthView>("login");
                       />
                     </div>
 
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Email Address *
+                      </label>
+                      <input type="email" required maxLength={254} autoComplete="email" value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="you@gmail.com" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm" />
+                    </div>
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                         Birthdate *

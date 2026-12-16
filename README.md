@@ -17,7 +17,7 @@ Use Node.js 24.x. Both applications now use PostgreSQL through `pg`; the old MyS
 2. Run `npm ci` in each portal directory.
 3. For existing MySQL records, export an encrypted snapshot with the isolated tool in `database/legacy-mysql`, then import it into an empty private `clinic` schema using `npm run db:restore`. **Do not run `db:migrate` first when importing: restore creates the schema.** Record the original MySQL timestamp timezone and set `LEGACY_SOURCE_TIMEZONE` during import. No source records are changed.
 4. Set a direct/session connection as `DATABASE_MIGRATION_URL` in the operational environment. From either portal, run `npm run db:migrate` once for the shared database. For a fresh installation without imported records, this command creates the schema. It disables known seeded demo passwords, preserves records and revokes old sessions on the first security migration.
-5. Set `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` securely, then run `npm run admin:create`. This creates an authorized clinic manager, or resets the existing named administrator's password and grants staff-management permission. Remove these bootstrap variables afterwards. There is no default login.
+5. Set `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` securely, then run `npm run admin:create`. This creates an authorized clinic manager, or resets the existing named administrator's password and grants staff-management permission. Remove these bootstrap variables afterwards. There is no default login.
 6. Create a limited database login and grant it the schema's `mixmed_runtime` role; use that login in both runtime `DATABASE_URL` values. Keep the schema-owner connection out of the deployed web environment. Run `npm run dev` in each portal directory.
 
 Follow the [deployment and migration guide](docs/DEPLOYMENT.md) for the exact sequence, environment variables, data validation and restore testing. Adding the configuration files does not by itself connect to Supabase, migrate existing data or deploy either portal.
@@ -59,3 +59,7 @@ Use the [deployment guide](docs/DEPLOYMENT.md) to configure production and previ
 Staff can accept the original request or suggest an alternative date and time. A suggestion remains pending until the patient approves it. Approval confirms the suggested schedule; declining the suggestion clears it and leaves the request pending for another staff suggestion. Existing declined appointment history is preserved.
 
 After updating either portal, run `npm run db:migrate` from a portal directory before starting the updated apps. This adds the nullable `suggested_date` and `suggested_time` columns without changing existing appointments.
+
+## Email sign-in
+
+Both portals sign in using an email address and the existing password. Registration and staff creation require an email; display names remain on clinical records. This does not add Google OAuth, OTP, or email verification. Addresses are normalized to lowercase and unique within each portal role. Existing imported accounts can keep a null email until the clinic assigns the correct address; such accounts cannot sign in by name. Apply the updated PostgreSQL schema before deploying the email-login UI, and assign existing accounts their real login emails using an authorized database operator. No password change is required.

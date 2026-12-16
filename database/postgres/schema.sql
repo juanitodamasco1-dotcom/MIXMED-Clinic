@@ -16,7 +16,11 @@ CREATE TABLE IF NOT EXISTS clinic.users (
   last_seen_records_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE UNIQUE INDEX IF NOT EXISTS uq_users_name_role ON clinic.users (LOWER(full_name), role);
+ALTER TABLE clinic.users ADD COLUMN IF NOT EXISTS email VARCHAR(254);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_users_email_role ON clinic.users(LOWER(email), role);
+DROP INDEX IF EXISTS clinic.uq_users_name_role;
+CREATE INDEX IF NOT EXISTS idx_users_name_role ON clinic.users(LOWER(full_name), role);
+
 CREATE INDEX IF NOT EXISTS idx_users_role ON clinic.users(role);
 
 CREATE TABLE IF NOT EXISTS clinic.announcements (

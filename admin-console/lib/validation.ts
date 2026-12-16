@@ -61,3 +61,9 @@ export function appointmentSchedule(date: string, time: string, now = new Date()
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new InputError("Invalid appointment time.");
   if (new Date(`${date}T${time}:00+08:00`).getTime() <= now.getTime()) throw new InputError("Please choose a future appointment date and time.");
 }
+
+export function emailAddress(value: unknown): string {
+  const email = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (email.length > 254 || !/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(email) || email.split("@")[0].length > 64 || email.startsWith(".") || email.includes("..") || email.split("@")[0].endsWith(".")) throw new InputError("Please enter a valid email address.");
+  return email;
+}

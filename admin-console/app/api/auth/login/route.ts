@@ -1,4 +1,4 @@
-import { readJson, InputError } from "@/lib/validation";
+import { readJson, InputError, emailAddress } from "@/lib/validation";
 import { NextResponse } from "next/server";
 import type { RowDataPacket } from "@/lib/db";
 import { createAdminSession } from "@/lib/auth";
@@ -10,32 +10,32 @@ import { enforceRateLimit } from "@/lib/security";
 export async function POST(request: Request) {
   try {
     const body = await readJson(request);
-    const fullName = String(body?.fullName ?? "").trim();
+    const email = emailAddress(body.email);
     const password = String(body?.password ?? "");
 
-    if (!fullName || fullName.length > 120 || !password || password.length > MAX_PASSWORD_LENGTH) {
+    if (!password || password.length > MAX_PASSWORD_LENGTH) {
       return NextResponse.json(
-        { error: "Please enter both staff name and password." },
+        { error: "Please enter both email address and password." },
         { status: 400 }
       );
     }
 
-    const limited = await enforceRateLimit(request, "admin-login", fullName);
+    const limited = await enforceRateLimit(request, "admin-login", email);
     if (limited) return limited;
 
     const { pool } = await getDb();
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT id, full_name, password_hash
        FROM clinic.users
-       WHERE LOWER(full_name) = LOWER(?) AND role = 'admin'
+       WHERE LOWER(email) = ? AND role = 'admin'
        LIMIT 1`,
-      [fullName]
+      [email]
     );
 
     const passwordMatches = verifyPassword(password, rows.length ? String(rows[0].password_hash) : DUMMY_PASSWORD_HASH);
     if (rows.length === 0 || !passwordMatches) {
       return NextResponse.json(
-        { error: "Staff account not found or incorrect password. Please check your staff name and password." },
+        { error: "Staff account not found or incorrect password. Please check your email address and password." },
         { status: 401 }
       );
     }

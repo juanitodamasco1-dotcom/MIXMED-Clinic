@@ -6,7 +6,7 @@ const { connectOperation } = require('./connection.cjs');
 // This whitelist is also the only source of identifiers used by restore SQL.
 // Sessions, recovery codes and rate-limit buckets are intentionally excluded.
 const TABLES = {
-  users: ['id','full_name','password_hash','role','staff_title','can_manage_staff','birthdate','age','gender','phone','address','blood_type','allergies','last_seen_announcements_at','last_seen_appointments_at','last_seen_records_at','created_at','updated_at'],
+  users: ['id','email','full_name','password_hash','role','staff_title','can_manage_staff','birthdate','age','gender','phone','address','blood_type','allergies','last_seen_announcements_at','last_seen_appointments_at','last_seen_records_at','created_at','updated_at'],
   announcements: ['id','author_id','title','category','is_pinned','body','posted_date','created_at','updated_at'],
   appointments: ['id','patient_id','handled_by','appointment_date','appointment_time','department','reason','status','suggested_date','suggested_time','decline_reason','created_at','updated_at'],
   medical_records: ['id','patient_id','staff_id','appointment_id','diagnosis','clinical_notes','prescription','vitals_bp','vitals_temp','vitals_weight','attachment_name','attachment_mime','attachment_data','logged_at','updated_at'],

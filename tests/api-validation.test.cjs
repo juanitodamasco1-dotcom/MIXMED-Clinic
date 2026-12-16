@@ -200,7 +200,7 @@ for (const [name, options, body, status] of [
   assert.ok(calls.includes('rollback')); assert.ok(!calls.includes('commit'));
 });
 
-const registrationDetails = { fullName: 'Registration Test', birthdate: '2000-01-01', gender: 'Female', address: 'Test address', password: 'Test-only-password-123' };
+const registrationDetails = { fullName: 'Registration Test', email: 'registration@example.test', birthdate: '2000-01-01', gender: 'Female', address: 'Test address', password: 'Test-only-password-123' };
 function registrationFixture(options = {}) {
   const calls = [];
   const route = load('patient-portal', 'app/api/auth/register/route.ts', {
@@ -214,7 +214,7 @@ function registrationFixture(options = {}) {
       return { pool: {
         query: async () => [options.existing ? [{ id: 5 }] : []],
         execute: async (sql, values) => {
-          if (options.race) throw { code: '23505', constraint: 'uq_users_name_role' };
+          if (options.race) throw { code: '23505', constraint: 'uq_users_email_role' };
           calls.push([sql, values]); return [{ insertId: 42 }];
         },
       } };
@@ -226,10 +226,10 @@ test('patient registration stores a password hash and signs the new patient in',
   const { route, calls } = registrationFixture();
   assert.equal((await route.POST(jsonRequest(registrationDetails))).status, 200);
   assert.match(calls[0][0], /INSERT INTO clinic.users/);
-  assert.equal(calls[0][1][1], 'salted-password-hash');
+  assert.equal(calls[0][1][2], 'salted-password-hash');
   assert.deepEqual(calls[1], ['session', 42]);
 });
-for (const options of [{ existing: true }, { race: true }]) test(`patient registration returns conflict for duplicate names (${JSON.stringify(options)})`, async () => {
+for (const options of [{ existing: true }, { race: true }]) test(`patient registration returns conflict for duplicate emails (${JSON.stringify(options)})`, async () => {
   const { route, calls } = registrationFixture(options);
   const response = await route.POST(jsonRequest(registrationDetails));
   assert.equal(response.status, 409);
