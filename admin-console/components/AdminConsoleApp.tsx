@@ -624,7 +624,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
             </span>
 
           </div>
-          <a
+          {!data && <a
             href={patientPortalUrl}
             target="_blank"
             rel="noreferrer"
@@ -632,7 +632,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
           >
             Open Patient Portal (Port 3000)
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          </a>}
         </div>
       </div>
 

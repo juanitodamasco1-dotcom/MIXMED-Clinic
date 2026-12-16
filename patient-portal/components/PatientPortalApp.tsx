@@ -532,7 +532,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
             </span>
 
           </div>
-          <a
+          {!data && <a
             href={adminUrl}
             target="_blank"
             rel="noreferrer"
@@ -540,7 +540,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
           >
             Open Staff Console (Port 3001)
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          </a>}
         </div>
       </div>
 
