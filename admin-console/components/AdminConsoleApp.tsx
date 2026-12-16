@@ -745,7 +745,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
         /* ================================================================= */
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
           {/* Header & KPI Bar */}
-          <header className="rounded-3xl bg-white/95 backdrop-blur-xl border border-white/20 shadow-xl p-5 sm:p-6 space-y-5">
+          <header className="relative z-20 rounded-3xl bg-white/95 backdrop-blur-xl border border-white/20 shadow-xl p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-sky-600/25">

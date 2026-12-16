@@ -59,7 +59,7 @@ export default function NotificationBell() {
         <Bell className="h-4 w-4" /> Notifications
         {feed.unreadCount > 0 && <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs text-white">{feed.unreadCount > 99 ? "99+" : feed.unreadCount}</span>}
       </button>
-      {open && <section id="staff-notifications" aria-label="Staff notifications" className="absolute right-0 z-40 mt-2 w-[min(24rem,85vw)] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl">
+      {open && <section id="staff-notifications" aria-label="Staff notifications" className="absolute left-0 z-40 mt-2 w-[min(24rem,85vw)] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl sm:left-auto sm:right-0">
         <div className="flex items-center justify-between gap-2 border-b p-3">
           <h2 className="font-bold">Notifications</h2>
           <button type="button" disabled={busy || !feed.unreadCount} onClick={markRead} className="text-xs font-bold text-sky-700 disabled:opacity-40">{busy ? "Saving…" : "Mark all read"}</button>
