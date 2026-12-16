@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="7.00000in" viewBox="0 0 453.6 504">
+<rect width="100%" height="100%" fill="white"/>
+<text x="105.94" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Core clinical entity–relationship diagram</text>
+<rect x="136" y="30" width="183" height="138" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="136" y="30" width="183" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="213.61" y="44.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">users</text>
+<text x="143.00" y="68.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="143.00" y="83.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">full_name : VARCHAR(120)</text>
+<text x="143.00" y="98.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">password_hash : VARCHAR(255)</text>
+<text x="143.00" y="113.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">role : patient / admin</text>
+<text x="143.00" y="128.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">can_manage_staff : SMALLINT</text>
+<text x="143.00" y="143.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">demographics / health fields</text>
+<text x="143.00" y="158.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">last_seen_* : TIMESTAMPTZ?</text>
+<rect x="3" y="210" width="145" height="153" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="3" y="210" width="145" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="41.35" y="224.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">appointments</text>
+<text x="10.00" y="248.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="10.00" y="263.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK patient_id</text>
+<text x="10.00" y="278.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK? handled_by</text>
+<text x="10.00" y="293.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">appointment_date : DATE</text>
+<text x="10.00" y="308.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">appointment_time</text>
+<text x="10.00" y="323.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">department / reason</text>
+<text x="10.00" y="338.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">status / decline_reason</text>
+<text x="10.00" y="353.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">created_at / updated_at</text>
+<rect x="155" y="210" width="145" height="168" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="155" y="210" width="145" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="186.15" y="224.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">medical_records</text>
+<text x="162.00" y="248.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="162.00" y="263.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK patient_id</text>
+<text x="162.00" y="278.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK? staff_id</text>
+<text x="162.00" y="293.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK? appointment_id</text>
+<text x="162.00" y="308.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">diagnosis / clinical_notes</text>
+<text x="162.00" y="323.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">prescription : TEXT?</text>
+<text x="162.00" y="338.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">vitals_* : VARCHAR?</text>
+<text x="162.00" y="353.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">attachment_* (file data)</text>
+<text x="162.00" y="368.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">logged_at / updated_at</text>
+<rect x="307" y="210" width="144" height="138" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="307" y="210" width="144" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="339.09" y="224.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">announcements</text>
+<text x="314.00" y="248.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="314.00" y="263.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK? author_id</text>
+<text x="314.00" y="278.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">title / category</text>
+<text x="314.00" y="293.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">is_pinned : SMALLINT</text>
+<text x="314.00" y="308.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">body : TEXT</text>
+<text x="314.00" y="323.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">posted_date : DATE</text>
+<text x="314.00" y="338.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">created_at / updated_at</text>
+<polyline points="156,168 156,179 38,179 38,210" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="45" y="163.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="47.00" y="172.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R1</text>
+<polyline points="176,168 176,194 90,194 90,210" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="96" y="179.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="98.00" y="188.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R2</text>
+<polyline points="207,168 207,210" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="182" y="187.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="184.00" y="196.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R3</text>
+<polyline points="240,168 240,210" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="244" y="187.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="246.00" y="196.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R4</text>
+<polyline points="287,168 287,187 379,187 379,210" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="335" y="170.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="337.00" y="179.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R6</text>
+<polyline points="106,363 106,390 227,390 227,378" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="163" y="383.0" width="16.754285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="165.00" y="392.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">R5</text>
+<text x="5.00" y="407.71" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Relationship cardinalities (parent → child)</text>
+<text x="5.00" y="424.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R1  users 1 → 0..* appointments via patient_id; DELETE CASCADE.</text>
+<text x="5.00" y="436.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R2  users 0..1 → 0..* appointments via handled_by; SET NULL.</text>
+<text x="5.00" y="448.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R3  users 1 → 0..* medical_records via patient_id; CASCADE.</text>
+<text x="5.00" y="461.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R4  users 0..1 → 0..* medical_records via staff_id; SET NULL.</text>
+<text x="5.00" y="473.50" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R5  appointments 0..1 → 0..* records via appointment_id; SET NULL.</text>
+<text x="5.00" y="485.80" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R6  users 0..1 → 0..* announcements via author_id; SET NULL.</text>
+<text x="5.00" y="499.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Solid = FK; ? = nullable. Selected fields; full definitions: data dictionary.</text>
+</svg>

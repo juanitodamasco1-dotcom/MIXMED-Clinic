@@ -1,0 +1,34 @@
+erDiagram
+  users ||--o{ sessions : "S1 user_id / CASCADE"
+  users ||--o{ password_reset_tokens : "S2 user_id / CASCADE"
+  users ||..o{ audit_logs : "L1 logical actor_id only / no FK"
+  users { bigint id PK
+    varchar role
+    smallint can_manage_staff
+  }
+  sessions { varchar id PK "SHA-256 session-token digest"
+    bigint user_id FK
+    varchar portal
+    timestamptz expires_at
+    timestamptz created_at
+  }
+  password_reset_tokens { char token_hash PK "SHA-256 recovery-token digest"
+    bigint user_id FK
+    timestamptz expires_at
+    timestamptz used_at "nullable"
+    timestamptz created_at
+  }
+  audit_logs { bigint id PK
+    bigint actor_id "logical only, not FK"
+    varchar action
+    varchar resource_type
+    varchar resource_id "nullable"
+    timestamptz created_at
+  }
+  rate_limits { char bucket_key PK
+    integer attempts
+    timestamptz expires_at
+  }
+  schema_migrations { varchar version PK
+    timestamptz applied_at
+  }

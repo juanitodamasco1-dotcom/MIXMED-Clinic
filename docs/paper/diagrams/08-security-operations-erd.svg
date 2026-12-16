@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="7.00000in" viewBox="0 0 453.6 504">
+<rect width="100%" height="100%" fill="white"/>
+<text x="95.66" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Supporting security and operational entities</text>
+<rect x="8" y="41" width="190" height="78" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="8" y="41" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="60.73" y="55.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">users (reference)</text>
+<text x="15.00" y="79.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="15.00" y="94.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">role : patient / admin</text>
+<text x="15.00" y="109.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">can_manage_staff : 0 / 1</text>
+<rect x="255" y="41" width="190" height="93" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="255" y="41" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="327.78" y="55.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">sessions</text>
+<text x="262.00" y="79.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : VARCHAR(64) [digest]</text>
+<text x="262.00" y="94.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK user_id : BIGINT NOT NULL</text>
+<text x="262.00" y="109.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">portal : patient / admin</text>
+<text x="262.00" y="124.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">expires_at / created_at</text>
+<rect x="8" y="205" width="190" height="108" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="8" y="205" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="43.65" y="219.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">password_reset_tokens</text>
+<text x="15.00" y="243.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK token_hash : CHAR(64)</text>
+<text x="15.00" y="258.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">FK user_id : BIGINT NOT NULL</text>
+<text x="15.00" y="273.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">expires_at : TIMESTAMPTZ</text>
+<text x="15.00" y="288.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">used_at : TIMESTAMPTZ?</text>
+<text x="15.00" y="303.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">created_at : TIMESTAMPTZ</text>
+<rect x="255" y="205" width="190" height="108" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="255" y="205" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="323.98" y="219.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">audit_logs</text>
+<text x="262.00" y="243.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK id : BIGINT</text>
+<text x="262.00" y="258.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">actor_id : BIGINT (logical only)</text>
+<text x="262.00" y="273.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">action / resource_type</text>
+<text x="262.00" y="288.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">resource_id : VARCHAR(80)?</text>
+<text x="262.00" y="303.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">created_at : TIMESTAMPTZ</text>
+<rect x="8" y="350" width="190" height="78" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="8" y="350" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="76.98" y="364.71" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">rate_limits</text>
+<text x="15.00" y="388.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK bucket_key : CHAR(64)</text>
+<text x="15.00" y="403.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">attempts : INTEGER &gt; 0</text>
+<text x="15.00" y="418.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">expires_at : TIMESTAMPTZ</text>
+<rect x="255" y="350" width="190" height="63" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="255" y="350" width="190" height="25" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="301.14" y="364.71" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">schema_migrations</text>
+<text x="262.00" y="388.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">PK version : VARCHAR(80)</text>
+<text x="262.00" y="403.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">applied_at : TIMESTAMPTZ</text>
+<polyline points="198,86 255,86" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="203" y="60.0" width="16.34285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="205.00" y="69.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">S1</text>
+<polyline points="99,119 99,205" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="102" y="157.0" width="16.34285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="104.00" y="166.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#235c91">S2</text>
+<polyline points="198,104 222,104 222,230 255,230" fill="none" stroke="#627385" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="223" y="161.0" width="15.725714285714286" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="225.00" y="170.30" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#627385">L1</text>
+<text x="7.00" y="450.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">S1, S2: users 1 → 0..* child rows; user_id FK; DELETE CASCADE.</text>
+<text x="7.00" y="462.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">L1: actor_id identifies the acting user logically; no FK is declared.</text>
+<text x="7.00" y="474.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Rate buckets and migration versions have no user FK. schema_migrations is</text>
+<text x="7.00" y="487.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">operational metadata and is excluded from the business DFD.</text>
+</svg>

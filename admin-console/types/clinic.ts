@@ -12,6 +12,7 @@ export type AnnouncementCategory =
   | "Urgent";
 
 export interface StaffProfile {
+  canManageStaff: boolean;
   id: number;
   fullName: string;
   staffTitle: string | null;
@@ -54,6 +55,8 @@ export interface AppointmentItem {
   reason: string | null;
   status: AppointmentStatus;
   declineReason: string | null;
+  suggestedDate: string | null;
+  suggestedTime: string | null;
   handledByName: string | null;
 }
 
@@ -84,9 +87,4 @@ export interface AdminOverviewPayload {
   announcements: AnnouncementItem[];
   patients: PatientSummary[];
   records: MedicalRecordItem[];
-  dbInfo: {
-    host: string;
-    port: number;
-    database: string;
-  };
 }

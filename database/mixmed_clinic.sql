@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `password_hash` VARCHAR(255) NOT NULL,
   `role` ENUM('patient', 'admin') NOT NULL DEFAULT 'patient',
   `staff_title` VARCHAR(80) DEFAULT NULL,
+  `can_manage_staff` TINYINT(1) NOT NULL DEFAULT 0,
   `birthdate` DATE DEFAULT NULL,
   `age` TINYINT UNSIGNED DEFAULT NULL,
   `gender` VARCHAR(24) DEFAULT NULL,

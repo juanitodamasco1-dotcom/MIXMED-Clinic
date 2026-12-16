@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.52778in" viewBox="0 0 453.6 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="74.47" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">RAD development model and verification boundary</text>
+<rect x="103" y="39" width="335" height="72" rx="6" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="114.00" y="58.13" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">1. Requirements planning</text>
+<text x="114.00" y="78.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient records, appointment requests,</text>
+<text x="114.00" y="90.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">clinic notices, role boundaries and data protection.</text>
+<polyline points="270,111 270,137" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,137.00 267.75,132.00 272.25,132.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="103" y="137" width="335" height="72" rx="6" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="114.00" y="156.13" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">2. User design</text>
+<text x="114.00" y="176.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Prototype the patient and staff portals;</text>
+<text x="114.00" y="188.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">review navigation, forms, badges and clinical workflow.</text>
+<polyline points="270,209 270,235" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,235.00 267.75,230.00 272.25,230.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="103" y="235" width="335" height="72" rx="6" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="114.00" y="254.13" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">3. Construction</text>
+<text x="114.00" y="274.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Implement Next.js APIs and PostgreSQL storage;</text>
+<text x="114.00" y="286.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">iterate on validation, sessions, audit and recovery.</text>
+<polyline points="270,307 270,333" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,333.00 267.75,328.00 272.25,328.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="103" y="333" width="335" height="72" rx="6" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="114.00" y="352.13" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">4. Cutover and verification</text>
+<text x="114.00" y="372.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Run local automated checks and production builds;</text>
+<text x="114.00" y="384.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">complete cloud setup, clinic UAT and handover before use.</text>
+<polyline points="103,262 40,262 40,171 103,171" fill="none" stroke="#235c91" stroke-width="0.8" stroke-dasharray="4 3"/>
+<polygon points="103.00,171.00 98.00,173.25 98.00,168.75" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="26.162857142857142" y="188.0" width="42.674285714285716" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="28.16" y="197.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Review /</text>
+<rect x="32.95142857142857" y="200.3" width="29.09714285714286" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="34.95" y="209.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">refine</text>
+<text x="8.00" y="449.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">The figure organizes iterative work; it is not evidence of completed clinic UAT</text>
+<text x="8.00" y="461.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">or a live deployment. The WBS and schedule may use the same RAD phases.</text>
+</svg>

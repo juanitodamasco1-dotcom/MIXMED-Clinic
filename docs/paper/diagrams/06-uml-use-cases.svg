@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.94514in" viewBox="0 0 453.6 500.05">
+<rect width="100%" height="100%" fill="white"/>
+<text x="85.48" y="13.29" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">UML use-case view of implemented capabilities</text>
+<rect x="115" y="20.439999999999998" width="333" height="445.3" rx="0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="224.63" y="34.68" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">MixMed Clinic system</text>
+<ellipse cx="46.0" cy="39.42" rx="5.0" ry="3.65" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="46,43.07 46,55.48" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="36,48.18 56,48.18" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="37,64.24 46,55.48 55,64.24" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<text x="19.67" y="75.46" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Portal user</text>
+<ellipse cx="46.0" cy="156.22" rx="5.0" ry="3.65" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="46,159.87 46,172.28" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="36,164.98 56,164.98" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="37,181.04 46,172.28 55,181.04" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<text x="29.23" y="192.26" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Patient</text>
+<ellipse cx="46.0" cy="289.81" rx="5.0" ry="3.65" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="46,293.46 46,305.87" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="36,298.57 56,298.57" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="37,314.63 46,305.87 55,314.63" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<text x="20.29" y="325.85" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Clinic staff</text>
+<ellipse cx="46.0" cy="416.09999999999997" rx="5.0" ry="3.65" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="46,419.75 46,432.15999999999997" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="36,424.86 56,424.86" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="37,440.92 46,432.15999999999997 55,440.92" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.33" y="452.14" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Manager</text>
+<polyline points="31,161.32999999999998 9,161.32999999999998 9,55.48 33,55.48" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="33.00,55.48 26.50,58.40 26.50,52.55" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="31,295.65 3,295.65 3,64.97 33,64.97" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="33.00,64.97 26.50,67.89 26.50,62.05" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="46,412.45 46,328.5" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="46.00,328.50 48.92,335.00 43.08,335.00" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<rect x="49" y="364.0" width="36.502857142857145" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="51.00" y="373.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">inherits</text>
+<ellipse cx="281.0" cy="53.655" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="201.39" y="57.47" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Sign in / out; change own password</text>
+<ellipse cx="281.0" cy="92.345" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="208.18" y="96.16" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Register / manage patient profile</text>
+<ellipse cx="281.0" cy="131.035" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="209.82" y="134.85" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Book / cancel own Pending visit</text>
+<ellipse cx="281.0" cy="169.725" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="191.62" y="173.54" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">View own records / files / print summary</text>
+<ellipse cx="281.0" cy="208.415" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="212.39" y="212.23" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Read notices / unread updates</text>
+<ellipse cx="281.0" cy="247.105" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="216.20" y="250.92" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Redeem clinic recovery code</text>
+<ellipse cx="281.0" cy="298.205" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="196.55" y="302.02" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Manage appointment status / reasons</text>
+<ellipse cx="281.0" cy="336.895" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="193.06" y="340.71" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Create / search / delete charts and files</text>
+<ellipse cx="281.0" cy="375.585" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="202.11" y="379.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Publish / pin / remove clinic notices</text>
+<ellipse cx="281.0" cy="417.195" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="227.41" y="421.01" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Provision staff accounts</text>
+<ellipse cx="281.0" cy="448.585" rx="148.0" ry="13.504999999999999" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="219.18" y="452.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Issue patient recovery code</text>
+<polyline points="58,50.37 133,50.37" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,171.54999999999998 105,171.54999999999998 133,89.78999999999999" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,171.54999999999998 105,171.54999999999998 133,128.48" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,171.54999999999998 105,171.54999999999998 133,167.17" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,171.54999999999998 105,171.54999999999998 133,205.85999999999999" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,171.54999999999998 105,171.54999999999998 133,244.54999999999998" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,305.14 105,305.14 133,295.65" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,305.14 105,305.14 133,334.34" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,305.14 105,305.14 133,373.03" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,431.43 105,431.43 133,414.64" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="59,431.43 105,431.43 133,446.03" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<text x="7.00" y="482.80" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Manager = staff (role admin) with can_manage_staff = 1.</text>
+<text x="7.00" y="495.10" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Generalization arrows point to the broader actor; associations are unarrowed.</text>
+</svg>

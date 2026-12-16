@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { RowDataPacket } from "mysql2/promise";
+import type { RowDataPacket } from "@/lib/db";
 import { getAuthenticatedPatient } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import type {
@@ -13,12 +13,11 @@ import type {
 
 export async function GET() {
   try {
-    const { pool, host, port, database } = await getDb();
     const patient = await getAuthenticatedPatient();
 
     if (!patient) {
       return NextResponse.json(
-        { authenticated: false, dbInfo: { host, port, database } },
+        { authenticated: false },
         { status: 401 }
       );
     }
@@ -27,6 +26,7 @@ export async function GET() {
     const seenAppt = patient.lastSeenAppointmentsAt ?? "1970-01-01 00:00:00";
     const seenRec = patient.lastSeenRecordsAt ?? "1970-01-01 00:00:00";
 
+    const { pool } = await getDb();
     const [annRows] = await pool.query<RowDataPacket[]>(
       `SELECT
          a.id,
@@ -37,8 +37,8 @@ export async function GET() {
          a.posted_date,
          u.full_name AS author_name,
          (a.updated_at > ?) AS is_unread
-       FROM announcements a
-       LEFT JOIN users u ON u.id = a.author_id
+       FROM clinic.announcements a
+       LEFT JOIN clinic.users u ON u.id = a.author_id
        ORDER BY a.is_pinned DESC, a.created_at DESC, a.id DESC`,
       [seenAnn]
     );
@@ -51,11 +51,11 @@ export async function GET() {
          ap.department,
          ap.reason,
          ap.status,
-         ap.decline_reason,
+         ap.decline_reason, ap.suggested_date, ap.suggested_time,
          st.full_name AS handled_by_name,
          (ap.updated_at > ?) AS is_unread
-       FROM appointments ap
-       LEFT JOIN users st ON st.id = ap.handled_by
+       FROM clinic.appointments ap
+       LEFT JOIN clinic.users st ON st.id = ap.handled_by
        WHERE ap.patient_id = ?
        ORDER BY ap.appointment_date DESC, ap.appointment_time DESC, ap.id DESC`,
       [seenAppt, patient.id]
@@ -75,8 +75,8 @@ export async function GET() {
          mr.logged_at,
          st.full_name AS staff_name,
          (mr.updated_at > ?) AS is_unread
-       FROM medical_records mr
-       LEFT JOIN users st ON st.id = mr.staff_id
+       FROM clinic.medical_records mr
+       LEFT JOIN clinic.users st ON st.id = mr.staff_id
        WHERE mr.patient_id = ?
        ORDER BY mr.logged_at DESC, mr.id DESC`,
       [seenRec, patient.id]
@@ -99,6 +99,8 @@ export async function GET() {
       department: String(r.department),
       reason: r.reason ? String(r.reason) : null,
       status: String(r.status) as AppointmentStatus,
+      suggestedDate: r.suggested_date ? String(r.suggested_date) : null,
+      suggestedTime: r.suggested_time ? String(r.suggested_time) : null,
       declineReason: r.decline_reason ? String(r.decline_reason) : null,
       handledByName: r.handled_by_name ? String(r.handled_by_name) : null,
     }));
@@ -137,14 +139,13 @@ export async function GET() {
       announcements,
       appointments,
       records,
-      dbInfo: { host, port, database },
     };
 
     return NextResponse.json({ authenticated: true, ...payload });
-  } catch (err) {
-    console.error("[patient dashboard]", err);
+  } catch {
+    console.error("[patient dashboard]");
     return NextResponse.json(
-      { error: "Unable to load patient dashboard from MySQL." },
+      { error: "Unable to load patient dashboard at this time." },
       { status: 500 }
     );
   }

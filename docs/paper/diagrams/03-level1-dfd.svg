@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="7.00000in" viewBox="0 0 453.6 504">
+<rect width="100%" height="100%" fill="white"/>
+<text x="150.27" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Level 1 data-flow diagram</text>
+<rect x="5" y="55" width="78" height="38" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.38" y="63.85" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient /</text>
+<text x="31.45" y="76.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">staff /</text>
+<text x="24.25" y="88.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">manager</text>
+<rect x="137" y="47" width="133" height="52" rx="13" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="176.66" y="68.80" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">1.0 Access</text>
+<text x="170.59" y="81.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">and sessions</text>
+<polyline points="83,63 137,63" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="137.00,63.00 132.00,65.25 132.00,60.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="91.95428571428572" y="46.0" width="36.09142857142857" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="93.95" y="55.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">identity</text>
+<polyline points="137,86 83,86" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="83.00,86.00 88.00,83.75 88.00,88.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="90.30857142857143" y="94.0" width="39.38285714285715" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="92.31" y="103.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">account</text>
+<polyline points="449,35.0 315,35.0 315,49.5 449,49.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="44.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="270,53 292,53 292,42.25 315,42.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,42.25 310.00,44.50 310.00,40.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,53.00 275.00,50.75 275.00,55.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="35.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="44.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,50.5 315,50.5 315,65.0 449,65.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="59.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D2 sessions</text>
+<polyline points="270,62 292,62 292,57.75 315,57.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,57.75 310.00,60.00 310.00,55.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,62.00 275.00,59.75 275.00,64.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="50.75" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="60.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,66.0 315,66.0 315,80.5 449,80.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="75.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="270,71 292,71 292,73.25 315,73.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,73.25 310.00,75.50 310.00,71.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="66.25" width="13.462857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="75.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">W</text>
+<polyline points="449,81.5 315,81.5 315,96.0 449,96.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="90.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D8 rate_limits</text>
+<polyline points="270,80 292,80 292,88.75 315,88.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,88.75 310.00,91.00 310.00,86.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,80.00 275.00,77.75 275.00,82.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="81.75" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="91.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="4,111 449,111" fill="none" stroke="#d5dfe8" stroke-width="0.6"/>
+<rect x="5" y="137" width="78" height="38" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.38" y="152.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient /</text>
+<text x="21.58" y="164.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">clinic staff</text>
+<rect x="137" y="129" width="133" height="52" rx="13" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="162.67" y="150.80" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">2.0 Appointment</text>
+<text x="171.41" y="163.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">management</text>
+<polyline points="83,145 137,145" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="137.00,145.00 132.00,147.25 132.00,142.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="90.41142857142857" y="128.0" width="39.17714285714286" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="92.41" y="137.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">booking</text>
+<polyline points="137,168 83,168" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="83.00,168.00 88.00,165.75 88.00,170.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="94.42285714285714" y="176.0" width="31.154285714285717" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="96.42" y="185.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">status</text>
+<polyline points="449,117.0 315,117.0 315,131.5 449,131.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="126.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="270,135 292,135 292,124.25 315,124.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="270.00,135.00 275.00,132.75 275.00,137.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="117.25" width="11.2" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="126.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R</text>
+<polyline points="449,132.5 315,132.5 315,147.0 449,147.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="141.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D3 appointments</text>
+<polyline points="270,144 292,144 292,139.75 315,139.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,139.75 310.00,142.00 310.00,137.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,144.00 275.00,141.75 275.00,146.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="132.75" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="142.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,148.0 315,148.0 315,162.5 449,162.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="157.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="270,153 292,153 292,155.25 315,155.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,155.25 310.00,157.50 310.00,153.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="148.25" width="13.462857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="157.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">W</text>
+<polyline points="4,193 449,193" fill="none" stroke="#d5dfe8" stroke-width="0.6"/>
+<rect x="5" y="219" width="78" height="38" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.38" y="234.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient /</text>
+<text x="21.58" y="246.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">clinic staff</text>
+<rect x="137" y="211" width="133" height="52" rx="13" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="176.35" y="232.80" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">3.0 Clinical</text>
+<text x="161.84" y="245.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">records and files</text>
+<polyline points="83,227 137,227" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="137.00,227.00 132.00,229.25 132.00,224.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="88.86857142857143" y="210.0" width="42.26285714285714" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="90.87" y="219.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">chart/file</text>
+<polyline points="137,250 83,250" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="83.00,250.00 88.00,247.75 88.00,252.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="91.2342857142857" y="258.0" width="37.53142857142858" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="93.23" y="267.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">records</text>
+<polyline points="449,199.0 315,199.0 315,213.5 449,213.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="208.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="270,217 292,217 292,206.25 315,206.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="270.00,217.00 275.00,214.75 275.00,219.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="199.25" width="11.2" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="208.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R</text>
+<polyline points="449,214.5 315,214.5 315,229.0 449,229.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="223.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D3 appointments</text>
+<polyline points="270,226 292,226 292,221.75 315,221.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,221.75 310.00,224.00 310.00,219.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,226.00 275.00,223.75 275.00,228.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="214.75" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="224.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,230.0 315,230.0 315,244.5 449,244.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="239.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D4 medical_records</text>
+<polyline points="270,235 292,235 292,237.25 315,237.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,237.25 310.00,239.50 310.00,235.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,235.00 275.00,232.75 275.00,237.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="230.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="239.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,245.5 315,245.5 315,260.0 449,260.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="254.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="270,244 292,244 292,252.75 315,252.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,252.75 310.00,255.00 310.00,250.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="245.75" width="13.462857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="255.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">W</text>
+<polyline points="4,275 449,275" fill="none" stroke="#d5dfe8" stroke-width="0.6"/>
+<rect x="5" y="301" width="78" height="38" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.38" y="316.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient /</text>
+<text x="21.58" y="328.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">clinic staff</text>
+<rect x="137" y="293" width="133" height="52" rx="13" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="175.73" y="314.80" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">4.0 Bulletin</text>
+<text x="154.03" y="327.71" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">and unread updates</text>
+<polyline points="83,309 137,309" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="137.00,309.00 132.00,311.25 132.00,306.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="91.95428571428572" y="292.0" width="36.09142857142857" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="93.95" y="301.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">notices</text>
+<polyline points="137,332 83,332" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="83.00,332.00 88.00,329.75 88.00,334.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="90.10285714285715" y="340.0" width="39.79428571428572" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="92.10" y="349.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">updates</text>
+<polyline points="449,281.0 315,281.0 315,295.5 449,295.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="290.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="270,299 292,299 292,288.25 315,288.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,288.25 310.00,290.50 310.00,286.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,299.00 275.00,296.75 275.00,301.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="281.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="290.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,296.5 315,296.5 315,311.0 449,311.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="305.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D3 appointments</text>
+<polyline points="270,308 292,308 292,303.75 315,303.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="270.00,308.00 275.00,305.75 275.00,310.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="296.75" width="11.2" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="306.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R</text>
+<polyline points="449,312.0 315,312.0 315,326.5 449,326.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="321.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D4 medical_records</text>
+<polyline points="270,317 292,317 292,319.25 315,319.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="270.00,317.00 275.00,314.75 275.00,319.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="312.25" width="11.2" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="321.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R</text>
+<polyline points="449,327.5 315,327.5 315,342.0 449,342.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="336.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D5 announcements</text>
+<polyline points="270,326 292,326 292,334.75 315,334.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,334.75 310.00,337.00 310.00,332.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,326.00 275.00,323.75 275.00,328.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="327.75" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="337.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,343.0 315,343.0 315,357.5 449,357.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="352.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="270,335 292,335 292,350.25 315,350.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,350.25 310.00,352.50 310.00,348.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="343.25" width="13.462857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="352.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">W</text>
+<polyline points="4,357 449,357" fill="none" stroke="#d5dfe8" stroke-width="0.6"/>
+<rect x="5" y="383" width="78" height="38" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="25.38" y="398.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient /</text>
+<text x="11.50" y="410.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">clinic manager</text>
+<rect x="137" y="375" width="133" height="52" rx="13" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="149.19" y="396.80" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">5.0 Manager accounts</text>
+<text x="171.10" y="409.71" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">and recovery</text>
+<polyline points="83,391 137,391" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="137.00,391.00 132.00,393.25 132.00,388.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="87.73714285714286" y="374.0" width="44.52571428571429" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="89.74" y="383.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">accounts</text>
+<polyline points="137,414 83,414" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="83.00,414.00 88.00,411.75 88.00,416.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="95.65714285714286" y="422.0" width="28.685714285714287" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="97.66" y="431.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">result</text>
+<polyline points="449,363.0 315,363.0 315,377.5 449,377.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="372.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="270,381 292,381 292,370.25 315,370.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,370.25 310.00,372.50 310.00,368.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,381.00 275.00,378.75 275.00,383.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="363.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="372.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,378.5 315,378.5 315,393.0 449,393.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="387.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D2 sessions</text>
+<polyline points="270,390 292,390 292,385.75 315,385.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,385.75 310.00,388.00 310.00,383.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="378.75" width="11.2" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="388.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D</text>
+<polyline points="449,394.0 315,394.0 315,408.5 449,408.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="403.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D6 reset tokens</text>
+<polyline points="270,399 292,399 292,401.25 315,401.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,401.25 310.00,403.50 310.00,399.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,399.00 275.00,396.75 275.00,401.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="394.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="403.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<polyline points="449,409.5 315,409.5 315,424.0 449,424.0" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="418.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="270,408 292,408 292,416.75 315,416.75" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,416.75 310.00,419.00 310.00,414.50" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="409.75" width="13.462857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="419.05" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">W</text>
+<polyline points="449,425.0 315,425.0 315,439.5 449,439.5" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="320.00" y="434.40" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D8 rate_limits</text>
+<polyline points="270,417 292,417 292,432.25 315,432.25" fill="none" stroke="#235c91" stroke-width="0.65"/>
+<polygon points="315.00,432.25 310.00,434.50 310.00,430.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="270.00,417.00 275.00,414.75 275.00,419.25" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<rect x="292" y="425.25" width="23.542857142857144" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="294.00" y="434.55" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R/W</text>
+<text x="6.00" y="460.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">R = read; W = write; D = delete. R/W includes permitted deletion.</text>
+<text x="6.00" y="472.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Repeated D identifiers are the same store. D6 = password_reset_tokens.</text>
+<text x="6.00" y="484.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Protected actions verify session/role; patient reads are owner-scoped.</text>
+<text x="6.00" y="497.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Audit contains action metadata, not clinical notes or document contents.</text>
+</svg>

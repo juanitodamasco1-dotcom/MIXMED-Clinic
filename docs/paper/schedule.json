@@ -1,0 +1,394 @@
+{
+  "kind": "Illustrative planning schedule; not an actual project execution record",
+  "units": "estimated working days",
+  "timeConvention": "Day-zero start, finish-to-start precedence, zero lag; EF=ES+ET. Calendar dates and actual completion are not represented.",
+  "method": "PERT expected duration ET=(OT+4*MT+PT)/6, CPM forward/backward passes; unlimited parallel resources assumed.",
+  "inputBasis": "Original paper 20-task OT/MT/PT estimates and predecessor relationships retained; task descriptions updated to the implemented Next.js/PostgreSQL scope.",
+  "limitations": "Estimates have not been recalibrated through observed effort or a resource-loaded plan. RAD iterations may overlap or require rework outside this illustrative network.",
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Requirements review and scope definition",
+      "pred": [],
+      "ot": 4,
+      "mt": 7,
+      "pt": 10,
+      "et": 7,
+      "es": 0,
+      "ef": 7,
+      "lf": 7,
+      "ls": 0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 2,
+      "name": "Two-portal architecture planning",
+      "pred": [
+        1
+      ],
+      "ot": 4,
+      "mt": 6,
+      "pt": 8,
+      "et": 6,
+      "es": 7,
+      "ef": 13,
+      "lf": 13,
+      "ls": 7,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 3,
+      "name": "Non-functional and security requirements",
+      "pred": [
+        1
+      ],
+      "ot": 3,
+      "mt": 5,
+      "pt": 7,
+      "et": 5,
+      "es": 7,
+      "ef": 12,
+      "lf": 13,
+      "ls": 8,
+      "slack": 1,
+      "critical": false
+    },
+    {
+      "id": 4,
+      "name": "Requirements documentation",
+      "pred": [
+        2,
+        3
+      ],
+      "ot": 3,
+      "mt": 5,
+      "pt": 7,
+      "et": 5,
+      "es": 13,
+      "ef": 18,
+      "lf": 18,
+      "ls": 13,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 5,
+      "name": "Next.js and server API architecture design",
+      "pred": [
+        4
+      ],
+      "ot": 5,
+      "mt": 8,
+      "pt": 11,
+      "et": 8,
+      "es": 18,
+      "ef": 26,
+      "lf": 27,
+      "ls": 19,
+      "slack": 1,
+      "critical": false
+    },
+    {
+      "id": 6,
+      "name": "Patient and staff interface design",
+      "pred": [
+        4
+      ],
+      "ot": 6,
+      "mt": 9,
+      "pt": 12,
+      "et": 9,
+      "es": 18,
+      "ef": 27,
+      "lf": 33,
+      "ls": 24,
+      "slack": 6,
+      "critical": false
+    },
+    {
+      "id": 7,
+      "name": "Private PostgreSQL database design",
+      "pred": [
+        4
+      ],
+      "ot": 6,
+      "mt": 9,
+      "pt": 12,
+      "et": 9,
+      "es": 18,
+      "ef": 27,
+      "lf": 27,
+      "ls": 18,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 8,
+      "name": "System and data-flow modeling",
+      "pred": [
+        5,
+        7
+      ],
+      "ot": 4,
+      "mt": 6,
+      "pt": 8,
+      "et": 6,
+      "es": 27,
+      "ef": 33,
+      "lf": 33,
+      "ls": 27,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 9,
+      "name": "Authentication, sessions and recovery module",
+      "pred": [
+        6,
+        7,
+        8
+      ],
+      "ot": 8,
+      "mt": 12,
+      "pt": 16,
+      "et": 12,
+      "es": 33,
+      "ef": 45,
+      "lf": 45,
+      "ls": 33,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 10,
+      "name": "Patient profile and registry module",
+      "pred": [
+        9
+      ],
+      "ot": 8,
+      "mt": 11,
+      "pt": 14,
+      "et": 11,
+      "es": 45,
+      "ef": 56,
+      "lf": 56,
+      "ls": 45,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 11,
+      "name": "Medical record and attachment module",
+      "pred": [
+        10
+      ],
+      "ot": 12,
+      "mt": 15,
+      "pt": 18,
+      "et": 15,
+      "es": 56,
+      "ef": 71,
+      "lf": 71,
+      "ls": 56,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 12,
+      "name": "Appointment request and status module",
+      "pred": [
+        10
+      ],
+      "ot": 10,
+      "mt": 13,
+      "pt": 16,
+      "et": 13,
+      "es": 56,
+      "ef": 69,
+      "lf": 74,
+      "ls": 61,
+      "slack": 5,
+      "critical": false
+    },
+    {
+      "id": 13,
+      "name": "Diagnosis and printable prescription summaries",
+      "pred": [
+        11
+      ],
+      "ot": 8,
+      "mt": 11,
+      "pt": 14,
+      "et": 11,
+      "es": 71,
+      "ef": 82,
+      "lf": 82,
+      "ls": 71,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 14,
+      "name": "In-app announcements and unread notifications",
+      "pred": [
+        11,
+        12
+      ],
+      "ot": 6,
+      "mt": 8,
+      "pt": 10,
+      "et": 8,
+      "es": 71,
+      "ef": 79,
+      "lf": 82,
+      "ls": 74,
+      "slack": 3,
+      "critical": false
+    },
+    {
+      "id": 15,
+      "name": "Functional and integration verification",
+      "pred": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "ot": 8,
+      "mt": 10,
+      "pt": 12,
+      "et": 10,
+      "es": 82,
+      "ef": 92,
+      "lf": 92,
+      "ls": 82,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 16,
+      "name": "Performance validation planning and execution",
+      "pred": [
+        15
+      ],
+      "ot": 4,
+      "mt": 6,
+      "pt": 8,
+      "et": 6,
+      "es": 92,
+      "ef": 98,
+      "lf": 98,
+      "ls": 92,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 17,
+      "name": "Security control verification",
+      "pred": [
+        15
+      ],
+      "ot": 4,
+      "mt": 6,
+      "pt": 8,
+      "et": 6,
+      "es": 92,
+      "ef": 98,
+      "lf": 98,
+      "ls": 92,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 18,
+      "name": "Hosted environment and migration setup",
+      "pred": [
+        16,
+        17
+      ],
+      "ot": 3,
+      "mt": 4,
+      "pt": 5,
+      "et": 4,
+      "es": 98,
+      "ef": 102,
+      "lf": 102,
+      "ls": 98,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 19,
+      "name": "Authorized account and runtime role setup",
+      "pred": [
+        18
+      ],
+      "ot": 2,
+      "mt": 3,
+      "pt": 4,
+      "et": 3,
+      "es": 102,
+      "ef": 105,
+      "lf": 105,
+      "ls": 102,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": 20,
+      "name": "Hosted acceptance and deployment cutover",
+      "pred": [
+        19
+      ],
+      "ot": 2,
+      "mt": 3,
+      "pt": 4,
+      "et": 3,
+      "es": 105,
+      "ef": 108,
+      "lf": 108,
+      "ls": 105,
+      "slack": 0,
+      "critical": true
+    }
+  ],
+  "duration": 108,
+  "criticalPaths": [
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      15,
+      16,
+      18,
+      19,
+      20
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      15,
+      17,
+      18,
+      19,
+      20
+    ]
+  ]
+}

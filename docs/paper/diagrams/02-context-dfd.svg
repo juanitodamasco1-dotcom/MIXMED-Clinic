@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.25000in" viewBox="0 0 453.6 450">
+<rect width="100%" height="100%" fill="white"/>
+<text x="148.32" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Context data-flow diagram</text>
+<rect x="6" y="47" width="106" height="44" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="43.26" y="71.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient</text>
+<rect x="339" y="47" width="108" height="44" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="369.55" y="71.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinic staff</text>
+<rect x="169" y="371" width="116" height="43" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="193.47" y="394.65" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinic manager</text>
+<rect x="132" y="174" width="190" height="104" rx="22" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="181.74" y="214.84" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">0.0 MixMed Clinic</text>
+<text x="174.65" y="228.37" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">Medical records and</text>
+<text x="159.63" y="241.90" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">appointment management</text>
+<polyline points="112,69 122,69 122,188 132,188" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="132.00,188.00 127.00,190.25 127.00,185.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="5.00" y="111.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Account data /</text>
+<text x="5.00" y="123.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">login credentials</text>
+<text x="5.00" y="135.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Booking / cancellation</text>
+<text x="5.00" y="148.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Record / bulletin requests</text>
+<text x="5.00" y="160.50" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Recovery code + password</text>
+<polyline points="132,260 1,260 1,69 6,69" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="6.00,69.00 1.00,71.25 1.00,66.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="5.00" y="296.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Account / reset results</text>
+<text x="5.00" y="308.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Booking status and reasons</text>
+<text x="5.00" y="320.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Own records / files / Rx text</text>
+<text x="5.00" y="333.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Notices and unread counts</text>
+<polyline points="339,69 329,69 329,188 322,188" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="322.00,188.00 327.00,185.75 327.00,190.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="338.00" y="111.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Login / password data</text>
+<text x="338.00" y="123.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Appointment decisions</text>
+<text x="338.00" y="135.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinical entries / files</text>
+<text x="338.00" y="148.20" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Bulletin changes</text>
+<polyline points="322,260 452,260 452,69 447,69" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="447.00,69.00 452.00,66.75 452.00,71.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="301.00" y="296.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Session / action results</text>
+<text x="301.00" y="308.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Queue and patient registry</text>
+<text x="301.00" y="320.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinical archive and notices</text>
+<polyline points="196,371 196,278" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="196.00,278.00 198.25,283.00 193.75,283.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<polyline points="258,278 258,371" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="258.00,371.00 255.75,366.00 260.25,366.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="98.49589285714285" y="341.0" width="98.00821428571429" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="100.50" y="350.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">New staff / patient ID</text>
+<rect x="102.81428571428572" y="353.3" width="89.37142857142858" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="104.81" y="362.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Manager password</text>
+<rect x="298.8742857142857" y="341.0" width="92.25142857142858" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="300.87" y="350.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Provisioning result /</text>
+<rect x="290.33714285714285" y="353.3" width="109.3257142857143" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="292.34" y="362.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">one-time recovery code</text>
+<text x="8.00" y="437.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Manager is a staff specialization; staff capabilities are inherited.</text>
+</svg>

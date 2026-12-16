@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor Manager
+  participant StaffAPI as Staff API
+  participant DB as Supabase PostgreSQL
+  actor Patient
+  participant PatientAPI as Patient API
+  Manager->>StaffAPI: Patient ID + manager current password
+  StaffAPI->>DB: Verify manager capability and password; lock manager/patient
+  StaffAPI->>DB: Invalidate old tokens; insert SHA-256 digest with 15-minute expiry
+  StaffAPI->>DB: Insert metadata audit; COMMIT
+  StaffAPI-->>Manager: Raw code once (private/no-store)
+  Note over Manager,Patient: Clinic identity verification and code handover are outside the application
+  Patient->>PatientAPI: Recovery code + new 12–128-character password
+  PatientAPI->>DB: Nonlocking token lookup; lock patient first; lock/recheck token
+  PatientAPI->>DB: Check unused and unexpired against clock_timestamp()
+  PatientAPI->>DB: Update scrypt hash; revoke sessions; invalidate all user tokens
+  PatientAPI->>DB: Insert metadata audit; COMMIT
+  PatientAPI-->>Patient: Reset result; sign in again

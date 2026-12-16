@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.94167in" viewBox="0 0 453.6 499.79999999999995">
+<rect width="100%" height="100%" fill="white"/>
+<text x="35.49" y="13.71" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Illustrative interface layouts based on implemented components</text>
+<rect x="7" y="32.487" width="440" height="205.751" rx="0" fill="white" stroke="#235c91" stroke-width="0.8"/>
+<rect x="7" y="32.487" width="440" height="24.157" rx="0" fill="#edf3f8" stroke="#235c91" stroke-width="0.8"/>
+<text x="18.00" y="48.28" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">Patient portal</text>
+<text x="330.00" y="47.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Account / sign out</text>
+<rect x="14" y="63.308" width="82" height="20.825" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="34.02" y="76.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Overview</text>
+<rect x="99" y="63.308" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="123.44" y="76.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Bulletin</text>
+<rect x="184" y="63.308" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="194.14" y="76.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Appointments</text>
+<rect x="269" y="63.308" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="291.28" y="76.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Records</text>
+<rect x="354" y="63.308" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="380.70" y="76.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Profile</text>
+<rect x="7" y="263.228" width="440" height="205.751" rx="0" fill="white" stroke="#235c91" stroke-width="0.8"/>
+<rect x="7" y="263.228" width="440" height="24.157" rx="0" fill="#edf3f8" stroke="#235c91" stroke-width="0.8"/>
+<text x="18.00" y="279.02" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#172b42">Staff / manager console</text>
+<text x="330.00" y="278.19" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Account / sign out</text>
+<rect x="14" y="294.049" width="82" height="20.825" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="24.14" y="307.64" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Appointments</text>
+<rect x="99" y="294.049" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="121.28" y="307.64" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Records</text>
+<rect x="184" y="294.049" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="188.59" y="307.64" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Announcements</text>
+<rect x="269" y="294.049" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="291.69" y="307.64" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patients</text>
+<rect x="354" y="294.049" width="82" height="20.825" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="384.51" y="307.64" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Staff</text>
+<rect x="17" y="94.96199999999999" width="133" height="39.150999999999996" rx="3" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="23.00" y="109.51" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Appointments</text>
+<text x="23.00" y="125.75" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Status / unread badge</text>
+<rect x="158" y="94.96199999999999" width="133" height="39.150999999999996" rx="3" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="164.00" y="109.51" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Medical charts</text>
+<text x="164.00" y="125.75" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">New record badge</text>
+<rect x="299" y="94.96199999999999" width="133" height="39.150999999999996" rx="3" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="305.00" y="109.51" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Clinic notices</text>
+<text x="305.00" y="125.75" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Unread notice badge</text>
+<rect x="17" y="144.942" width="204" height="57.477" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="24.00" y="160.32" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Latest / upcoming visit</text>
+<text x="24.00" y="178.23" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Date · time · department</text>
+<text x="24.00" y="190.53" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Status and any decline reason</text>
+<rect x="231" y="144.942" width="204" height="57.477" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="238.00" y="160.32" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Most recent medical chart</text>
+<text x="238.00" y="178.23" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Diagnosis / clinical note preview</text>
+<text x="238.00" y="190.53" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">View records and attachments</text>
+<rect x="17" y="212.415" width="130" height="19.159" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="41.37" y="225.17" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Book appointment</text>
+<rect x="157" y="212.415" width="130" height="19.159" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="172.73" y="225.17" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Open medical records</text>
+<text x="18.00" y="334.84" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinic KPIs: pending visits · today’s visits · patients · charts · notices</text>
+<rect x="17" y="350.693" width="418" height="23.323999999999998" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="23.00" y="365.66" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Patient</text>
+<text x="115.00" y="365.66" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Department</text>
+<text x="235.00" y="365.66" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Status</text>
+<text x="310.00" y="365.66" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#172b42">Actions</text>
+<rect x="17" y="374.017" width="418" height="34.986" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="23.00" y="393.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">[Selected patient]</text>
+<text x="115.00" y="393.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">[Department]</text>
+<text x="235.00" y="393.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">[Visit status]</text>
+<text x="310.00" y="388.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Accept / decline</text>
+<text x="310.00" y="400.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Open chart</text>
+<text x="20.00" y="426.47" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Clinical chart form: patient · findings · prescription text · vitals · file</text>
+<rect x="17" y="442.323" width="418" height="19.991999999999997" rx="0" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="95.37" y="455.50" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Manager-only: provision staff / issue patient recovery code</text>
+<text x="8.00" y="482.28" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">These are explanatory wireframes, not screenshots. Bracketed labels are</text>
+<text x="8.00" y="494.58" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">placeholders; no patient records or live counts are represented.</text>
+</svg>

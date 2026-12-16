@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph PatientPortal[Illustrative patient portal]
+    PN[Overview / Bulletin / Appointments / Records / Profile]
+    PK[Appointment, medical-chart and notice badges]
+    PV[Upcoming visit and most recent chart previews]
+    PA[Book appointment / open records]
+    PN --> PK --> PV --> PA
+  end
+  subgraph StaffConsole[Illustrative staff or manager console]
+    SN[Appointments / Records / Announcements / Patients / Staff]
+    SK[Pending visits, today visits, patient, chart and notice KPIs]
+    SQ[Queue: patient, department, status and actions]
+    SC[Clinical form with notes, prescription text, vitals and file]
+    SM[Manager-only staff provisioning and recovery code]
+    SN --> SK --> SQ --> SC --> SM
+  end

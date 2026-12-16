@@ -1,5 +1,8 @@
+import { InputError, positiveId } from "@/lib/validation";
+import { attachmentResponse } from "@/lib/attachment";
+import { auditEvent } from "@/lib/security";
 import { NextResponse } from "next/server";
-import type { RowDataPacket } from "mysql2/promise";
+import type { RowDataPacket } from "@/lib/db";
 import { getAuthenticatedPatient } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
@@ -14,7 +17,7 @@ export async function GET(
     }
 
     const { id } = await ctx.params;
-    const recordId = Number.parseInt(id, 10);
+    const recordId = positiveId(id);
     if (!Number.isFinite(recordId)) {
       return NextResponse.json({ error: "Invalid record id." }, { status: 400 });
     }
@@ -22,7 +25,7 @@ export async function GET(
     const { pool } = await getDb();
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT attachment_name, attachment_mime, attachment_data
-       FROM medical_records
+       FROM clinic.medical_records
        WHERE id = ? AND patient_id = ?
        LIMIT 1`,
       [recordId, patient.id]
@@ -32,30 +35,12 @@ export async function GET(
       return NextResponse.json({ error: "Attachment not found." }, { status: 404 });
     }
 
-    const raw = String(rows[0].attachment_data);
-    const fileName = String(rows[0].attachment_name || `medical-record-${recordId}`).replace(
-      /["\r\n]/g,
-      ""
-    );
-    let mime = String(rows[0].attachment_mime || "application/octet-stream");
-    let base64 = raw;
-
-    const match = /^data:([^;]+);base64,(.+)$/s.exec(raw);
-    if (match) {
-      mime = match[1];
-      base64 = match[2];
-    }
-
-    const bytes = Buffer.from(base64, "base64");
-    return new Response(bytes, {
-      headers: {
-        "Content-Type": mime,
-        "Content-Disposition": `attachment; filename="${fileName}"`,
-        "Content-Length": String(bytes.byteLength),
-      },
-    });
+    await auditEvent({ actorId: patient.id, action: "attachment.download", resourceType: "medical_record", resourceId: recordId });
+    const mime = String(rows[0].attachment_mime || "application/octet-stream");
+    return attachmentResponse(String(rows[0].attachment_data), mime, String(rows[0].attachment_name || `medical-record-${recordId}`));
   } catch (err) {
-    console.error("[patient attachment]", err);
+    if (err instanceof InputError) return NextResponse.json({ error: err.message }, { status: err.status });
+    console.error("[patient attachment]");
     return NextResponse.json({ error: "Failed to download attachment." }, { status: 500 });
   }
 }

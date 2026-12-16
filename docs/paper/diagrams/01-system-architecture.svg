@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.38889in" viewBox="0 0 453.6 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="86.91" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">System architecture and proposed deployment</text>
+<rect x="10" y="38" width="195" height="50" rx="4" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="72.53" y="59.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient browser</text>
+<text x="71.29" y="71.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient portal UI</text>
+<rect x="249" y="38" width="195" height="50" rx="4" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="292.71" y="59.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Staff / manager browser</text>
+<text x="310.71" y="71.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Staff console UI</text>
+<polyline points="5,126 449,126 449,279 5,279 5,126" fill="none" stroke="#235c91" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="5" y="126" width="444" height="153" rx="0" fill="none" stroke="#235c91" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="151.00" y="142.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#172b42">Vercel target: two projects</text>
+<rect x="22" y="164" width="180" height="88" rx="4" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="82.69" y="197.85" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">patient-portal</text>
+<text x="71.38" y="210.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Next.js server API</text>
+<text x="31.67" y="222.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Patient session + ownership checks</text>
+<rect x="252" y="164" width="180" height="88" rx="4" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="309.29" y="197.85" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">admin-console</text>
+<text x="301.38" y="210.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Next.js server API</text>
+<text x="261.46" y="222.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Staff session + manager permission</text>
+<polyline points="107,88 107,164" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="107.00,164.00 104.75,159.00 109.25,159.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="107.00,88.00 109.25,93.00 104.75,93.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="18" y="102.0" width="117.54464285714286" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="20.00" y="111.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">HTTPS / same-origin API</text>
+<polyline points="347,88 347,164" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="347.00,164.00 344.75,159.00 349.25,159.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="347.00,88.00 349.25,93.00 344.75,93.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<rect x="258" y="102.0" width="117.54464285714286" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="260.00" y="111.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">HTTPS / same-origin API</text>
+<polyline points="111,252 111,308 227,308 227,339" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="227.00,339.00 224.75,334.00 229.25,334.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polygon points="111.00,252.00 113.25,257.00 108.75,257.00" fill="#235c91" stroke="#235c91" stroke-width="0.8"/>
+<polyline points="342,252 342,308 227,308" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<rect x="118" y="288.0" width="168.97642857142858" height="13.3" rx="0" fill="white" stroke="none" stroke-width="0.8"/>
+<text x="120.00" y="297.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">TLS PostgreSQL / transaction pooler</text>
+<rect x="54" y="339" width="345" height="64" rx="6" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="174.97" y="360.85" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Supabase PostgreSQL</text>
+<text x="149.97" y="373.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Private clinic schema · nine tables</text>
+<text x="152.85" y="385.45" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Server-only database credentials</text>
+<text x="10.00" y="425.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Operational scripts apply schema and provision accounts separately.</text>
+<text x="10.00" y="437.60" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Browsers receive no database password, Supabase API key or direct table access.</text>
+<text x="10.00" y="449.90" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Diagram describes deployment design; it does not assert a live cloud deployment.</text>
+</svg>

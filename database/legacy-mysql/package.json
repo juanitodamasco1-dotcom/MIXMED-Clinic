@@ -1,0 +1,9 @@
+{
+  "name": "mixmed-legacy-mysql-export",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only export of original MixMed MySQL data for migration to PostgreSQL",
+  "engines": { "node": "24.x" },
+  "scripts": { "export": "node --env-file-if-exists=.env.local export.cjs" },
+  "dependencies": { "mysql2": "^3.11.0" }
+}

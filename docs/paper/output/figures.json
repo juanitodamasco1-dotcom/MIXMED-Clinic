@@ -1,0 +1,77 @@
+[
+  {
+    "number": 1,
+    "title": "RAD development model",
+    "file": "diagrams\\09-rad-model.png"
+  },
+  {
+    "number": 2,
+    "title": "System architecture and proposed deployment",
+    "file": "diagrams\\01-system-architecture.png"
+  },
+  {
+    "number": 3,
+    "title": "Context data-flow diagram",
+    "file": "diagrams\\02-context-dfd.png"
+  },
+  {
+    "number": 4,
+    "title": "Level 1 data-flow diagram",
+    "file": "diagrams\\03-level1-clear.png"
+  },
+  {
+    "number": 5,
+    "title": "Appointment management refinement",
+    "file": "diagrams\\04-appointment-clear.png"
+  },
+  {
+    "number": 6,
+    "title": "Level 3 data-flow diagram: submit appointment request",
+    "file": "diagrams\\11-level3-dfd.png"
+  },
+  {
+    "number": 7,
+    "title": "UML use-case view",
+    "file": "diagrams\\06-uml-use-cases.png"
+  },
+  {
+    "number": 8,
+    "title": "Core clinical entity\u2013relationship diagram",
+    "file": "diagrams\\07-core-erd.png"
+  },
+  {
+    "number": 9,
+    "title": "Supporting security and operational entities",
+    "file": "diagrams\\08-security-operations-erd.png"
+  },
+  {
+    "number": 10,
+    "title": "PERT/CPM network overview",
+    "file": "schedule\\pert-cpm-user.png"
+  },
+  {
+    "number": 11,
+    "title": "PERT/CPM network, part 1 of 3",
+    "file": "schedule\\pert-panel-1.png"
+  },
+  {
+    "number": 12,
+    "title": "PERT/CPM network, part 2 of 3",
+    "file": "schedule\\pert-panel-2.png"
+  },
+  {
+    "number": 13,
+    "title": "PERT/CPM network, part 3 of 3",
+    "file": "schedule\\pert-panel-3.png"
+  },
+  {
+    "number": 14,
+    "title": "Illustrative 108-day Gantt chart",
+    "file": "schedule\\gantt.png"
+  },
+  {
+    "number": 15,
+    "title": "Illustrative interface layouts",
+    "file": "diagrams\\10-interface-wireframes.png"
+  }
+]

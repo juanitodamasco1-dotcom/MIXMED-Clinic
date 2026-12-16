@@ -1,0 +1,9 @@
+flowchart TD
+ V[2.1 Validated request] -->|Valid input| L([2.2.1 Lock patient])
+ U[(D1 users)] -->|Patient identity| L
+ L -->|Locked patient and input| C([2.2.2 Check duplicate])
+ A[(D3 appointments)] -->|Matching requests| C
+ C -->|No active duplicate| N([2.2.3 Create pending booking])
+ N -->|Pending booking| A
+ N -->|Booking metadata| T([2.2.4 Record audit and commit])
+ T -->|Action metadata| D[(D7 audit_logs)]

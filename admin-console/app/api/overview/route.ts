@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import type { RowDataPacket } from "mysql2/promise";
+import { manilaDate } from "@/lib/validation";
+import type { RowDataPacket } from "@/lib/db";
 import { getAuthenticatedStaff } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import type {
@@ -14,16 +15,16 @@ import type {
 
 export async function GET() {
   try {
-    const { pool, host, port, database } = await getDb();
     const staff = await getAuthenticatedStaff();
 
     if (!staff) {
       return NextResponse.json(
-        { authenticated: false, dbInfo: { host, port, database } },
+        { authenticated: false },
         { status: 401 }
       );
     }
 
+    const { pool } = await getDb();
     const [apptRows] = await pool.query<RowDataPacket[]>(
       `SELECT
          ap.id,
@@ -33,15 +34,15 @@ export async function GET() {
          ap.department,
          ap.reason,
          ap.status,
-         ap.decline_reason,
+         ap.decline_reason, ap.suggested_date, ap.suggested_time,
          pt.full_name AS patient_name,
          pt.gender AS patient_gender,
          pt.age AS patient_age,
          pt.phone AS patient_phone,
          st.full_name AS handled_by_name
-       FROM appointments ap
-       INNER JOIN users pt ON pt.id = ap.patient_id
-       LEFT JOIN users st ON st.id = ap.handled_by
+       FROM clinic.appointments ap
+       INNER JOIN clinic.users pt ON pt.id = ap.patient_id
+       LEFT JOIN clinic.users st ON st.id = ap.handled_by
        ORDER BY
          CASE ap.status
            WHEN 'Pending' THEN 0
@@ -64,8 +65,8 @@ export async function GET() {
          a.body,
          a.posted_date,
          u.full_name AS author_name
-       FROM announcements a
-       LEFT JOIN users u ON u.id = a.author_id
+       FROM clinic.announcements a
+       LEFT JOIN clinic.users u ON u.id = a.author_id
        ORDER BY a.is_pinned DESC, a.created_at DESC, a.id DESC`
     );
 
@@ -80,9 +81,9 @@ export async function GET() {
          u.address,
          u.blood_type,
          u.allergies,
-         (SELECT COUNT(*) FROM appointments ap WHERE ap.patient_id = u.id) AS appointment_count,
-         (SELECT COUNT(*) FROM medical_records mr WHERE mr.patient_id = u.id) AS record_count
-       FROM users u
+         (SELECT COUNT(*) FROM clinic.appointments ap WHERE ap.patient_id = u.id) AS appointment_count,
+         (SELECT COUNT(*) FROM clinic.medical_records mr WHERE mr.patient_id = u.id) AS record_count
+       FROM clinic.users u
        WHERE u.role = 'patient'
        ORDER BY u.full_name ASC`
     );
@@ -100,12 +101,12 @@ export async function GET() {
          (mr.attachment_data IS NOT NULL AND mr.attachment_data <> '') AS has_attachment,
          mr.logged_at,
          pt.full_name AS patient_name
-       FROM medical_records mr
-       INNER JOIN users pt ON pt.id = mr.patient_id
+       FROM clinic.medical_records mr
+       INNER JOIN clinic.users pt ON pt.id = mr.patient_id
        ORDER BY mr.logged_at DESC, mr.id DESC`
     );
 
-    const todayStr = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+    const todayStr = manilaDate();
 
     const appointments: AppointmentItem[] = apptRows.map((r) => ({
       id: Number(r.id),
@@ -119,6 +120,8 @@ export async function GET() {
       department: String(r.department),
       reason: r.reason ? String(r.reason) : null,
       status: String(r.status) as AppointmentStatus,
+      suggestedDate: r.suggested_date ? String(r.suggested_date) : null,
+      suggestedTime: r.suggested_time ? String(r.suggested_time) : null,
       declineReason: r.decline_reason ? String(r.decline_reason) : null,
       handledByName: r.handled_by_name ? String(r.handled_by_name) : null,
     }));
@@ -176,14 +179,13 @@ export async function GET() {
       announcements,
       patients,
       records,
-      dbInfo: { host, port, database },
     };
 
     return NextResponse.json({ authenticated: true, ...payload });
-  } catch (err) {
-    console.error("[admin overview]", err);
+  } catch {
+    console.error("[admin overview]");
     return NextResponse.json(
-      { error: "Unable to load staff console data from MySQL." },
+      { error: "Unable to load staff console data at this time." },
       { status: 500 }
     );
   }

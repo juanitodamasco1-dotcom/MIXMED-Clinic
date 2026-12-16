@@ -9,7 +9,6 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  Database,
   Download,
   FileText,
   HeartPulse,
@@ -25,10 +24,8 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   User,
-  UserCheck,
   X,
   XCircle,
 } from "lucide-react";
@@ -132,13 +129,7 @@ export default function PatientPortalApp() {
 
   const [booting, setBooting] = useState(true);
   const [data, setData] = useState<PatientDashboardPayload | null>(null);
-  const [dbStatus, setDbStatus] = useState<{
-    host: string;
-    port: number;
-    database: string;
-  } | null>(null);
-
-  const [authView, setAuthView] = useState<AuthView>("login");
+const [authView, setAuthView] = useState<AuthView>("login");
   const [activeTab, setActiveTab] = useState<PortalTab>("overview");
   const [busy, setBusy] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -163,11 +154,7 @@ export default function PatientPortalApp() {
   const [regPassword, setRegPassword] = useState("");
 
   // Recovery form
-  const [forgotName, setForgotName] = useState("");
-  const [forgotBirthdate, setForgotBirthdate] = useState("");
-  const [recoveryVerifiedName, setRecoveryVerifiedName] = useState<string | null>(
-    null
-  );
+  const [recoveryToken, setRecoveryToken] = useState("");
   const [recoveryNewPassword, setRecoveryNewPassword] = useState("");
 
   // Book appointment form
@@ -202,9 +189,6 @@ export default function PatientPortalApp() {
 
   const applyDashboardResponse = useCallback(
     (ok: boolean, json: Record<string, unknown>) => {
-      if (json?.dbInfo) {
-        setDbStatus(json.dbInfo as { host: string; port: number; database: string });
-      }
       if (ok && json?.authenticated) {
         setData(json as unknown as PatientDashboardPayload);
       } else {
@@ -360,36 +344,16 @@ export default function PatientPortalApp() {
     e.preventDefault();
     setBusy(true);
     try {
-      const action = recoveryVerifiedName ? "reset" : "verify";
       const res = await fetch("/api/auth/recover", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action,
-          fullName: forgotName,
-          birthdate: forgotBirthdate,
-          newPassword: recoveryNewPassword,
-        }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: recoveryToken, newPassword: recoveryNewPassword }),
       });
       const json = await res.json();
-      if (!res.ok) {
-        notify("error", json?.error || "Recovery failed.");
-        return;
-      }
-      if (action === "verify") {
-        setRecoveryVerifiedName(json.fullName);
-        notify("success", "Identity verified! Enter your new password below.");
-      } else {
-        notify("success", "Password updated! You can now sign in.");
-        setLoginName(json.fullName);
-        setRecoveryVerifiedName(null);
-        setRecoveryNewPassword("");
-        setForgotBirthdate("");
-        setAuthView("login");
-      }
-    } finally {
-      setBusy(false);
-    }
+      if (!res.ok) { notify("error", json?.error || "Recovery failed."); return; }
+      setRecoveryToken(""); setRecoveryNewPassword(""); setAuthView("login");
+      notify("success", "Password updated. Sign in with your new password.");
+    } catch { notify("error", "Unable to connect. Please try again."); }
+    finally { setBusy(false); }
   }
 
   async function handleLogout() {
@@ -426,13 +390,13 @@ export default function PatientPortalApp() {
     }
   }
 
-  async function handleCancelAppointment(appt: AppointmentItem) {
+  async function handleCancelAppointment(appt: AppointmentItem, action: "cancel" | "approve" | "decline" = "cancel") {
     setBusy(true);
     try {
       const res = await fetch("/api/appointments", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: appt.id, action: "cancel" }),
+        body: JSON.stringify({ id: appt.id, action, suggestedDate: appt.suggestedDate, suggestedTime: appt.suggestedTime }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -440,7 +404,7 @@ export default function PatientPortalApp() {
         return;
       }
       await loadDashboard();
-      notify("success", "Pending appointment cancelled.");
+      notify("success", action === "approve" ? "Schedule approved. Appointment confirmed." : action === "decline" ? "Suggestion declined. Waiting for another schedule." : "Pending appointment cancelled.");
     } finally {
       setBusy(false);
     }
@@ -566,14 +530,7 @@ export default function PatientPortalApp() {
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               Patient System · Port 3000
             </span>
-            {(data?.dbInfo || dbStatus) && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] text-slate-300 border border-white/10">
-                <Database className="h-3 w-3 text-teal-400" />
-                PHIDE MySQL {(data?.dbInfo || dbStatus)?.host}:
-                {(data?.dbInfo || dbStatus)?.port} ·{" "}
-                {(data?.dbInfo || dbStatus)?.database}
-              </span>
-            )}
+
           </div>
           <a
             href={adminUrl}
@@ -669,7 +626,7 @@ export default function PatientPortalApp() {
                   type="button"
                   onClick={() => {
                     setAuthView("recover");
-                    setRecoveryVerifiedName(null);
+                    setRecoveryToken("");
                   }}
                   className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
                     authView === "recover"
@@ -728,23 +685,6 @@ export default function PatientPortalApp() {
                     {busy ? "Signing In…" : "Sign In to Patient Portal"}
                   </button>
 
-                  <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="text-xs text-slate-600">
-                      <span className="font-bold text-slate-800">Demo Account:</span>{" "}
-                      Demo Patient / <code className="font-mono">demo123</code>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLoginName("Demo Patient");
-                        setLoginPassword("demo123");
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Fill Demo Credentials
-                    </button>
-                  </div>
                 </form>
               )}
 
@@ -881,10 +821,11 @@ export default function PatientPortalApp() {
                       <input
                         type="password"
                         required
-                        minLength={4}
+                        minLength={12}
+                      maxLength={128}
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
-                        placeholder="Create password (min. 4 characters)"
+                        placeholder="Create password (min. 12 characters)"
                         className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:bg-white focus:outline-none"
                       />
                     </div>
@@ -902,79 +843,15 @@ export default function PatientPortalApp() {
 
               {authView === "recover" && (
                 <form onSubmit={handleRecover} className="space-y-4">
-                  <div>
-                    <h2 className="text-2xl font-extrabold text-slate-900">
-                      Account Recovery
-                    </h2>
-                    <p className="text-sm text-slate-500 mt-1">
-                      Verify your registered full name and birthdate to securely reset your
-                      password.
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Registered Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      disabled={Boolean(recoveryVerifiedName)}
-                      value={forgotName}
-                      onChange={(e) => setForgotName(e.target.value)}
-                      placeholder="Enter registered full name"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm disabled:opacity-70 focus:border-teal-600 focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Birthdate
-                    </label>
-                    <input
-                      type="date"
-                      required
-                      disabled={Boolean(recoveryVerifiedName)}
-                      value={forgotBirthdate}
-                      onChange={(e) => setForgotBirthdate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm disabled:opacity-70 focus:border-teal-600 focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  {recoveryVerifiedName && (
-                    <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3">
-                      <div className="flex items-center gap-2 text-emerald-800 text-xs font-bold">
-                        <UserCheck className="h-4 w-4" />
-                        Account verified for {recoveryVerifiedName}
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">
-                          New Password
-                        </label>
-                        <input
-                          type="password"
-                          required
-                          minLength={4}
-                          value={recoveryNewPassword}
-                          onChange={(e) => setRecoveryNewPassword(e.target.value)}
-                          placeholder="Enter new password (min. 4 characters)"
-                          className="w-full rounded-xl border border-emerald-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={busy}
-                    className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold py-3.5 text-sm transition cursor-pointer"
-                  >
-                    {busy
-                      ? "Processing…"
-                      : recoveryVerifiedName
-                      ? "Save New Password"
-                      : "Verify Identity"}
-                  </button>
+                  <h2 className="text-2xl font-extrabold text-slate-900">Account Recovery</h2>
+                  <p className="text-sm text-slate-500">Contact the clinic to verify your identity and receive a single-use recovery code. Codes expire after 15 minutes.</p>
+                  <label className="block text-sm font-bold">Recovery code
+                    <input required value={recoveryToken} onChange={(e) => setRecoveryToken(e.target.value)} autoComplete="off" minLength={64} maxLength={64} className="w-full rounded-xl border border-slate-200 p-3 font-mono text-sm" />
+                  </label>
+                  <label className="block text-sm font-bold">New password
+                    <input type="password" required minLength={12} maxLength={128} autoComplete="new-password" value={recoveryNewPassword} onChange={(e) => setRecoveryNewPassword(e.target.value)} placeholder="12–128 characters" className="w-full rounded-xl border border-slate-200 p-3 text-sm" />
+                  </label>
+                  <button disabled={busy} className="w-full rounded-xl bg-slate-900 text-white font-bold py-3 disabled:opacity-60">{busy ? "Processing…" : "Reset Password"}</button>
                 </form>
               )}
             </div>
@@ -1674,6 +1551,14 @@ export default function PatientPortalApp() {
                         </p>
                       )}
 
+                      {appt.status === "Pending" && appt.suggestedDate && (
+                        <div className="rounded-xl bg-sky-50 p-3 space-y-2 text-sm">
+                          <p>Suggested schedule: <strong>{appt.suggestedDate} at {formatTime12h(appt.suggestedTime || "")}</strong></p>
+                          <p>Please approve this schedule or decline to request another suggestion.</p>
+                          <button disabled={busy} onClick={() => handleCancelAppointment(appt, "approve")} className="rounded-lg bg-emerald-600 text-white px-3 py-2 mr-2 disabled:opacity-50">Approve Schedule</button>
+                          <button disabled={busy} onClick={() => handleCancelAppointment(appt, "decline")} className="rounded-lg border px-3 py-2 disabled:opacity-50">Decline Suggestion</button>
+                        </div>
+                      )}
                       {appt.status === "Declined" && appt.declineReason && (
                         <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800">
                           <strong>Decline Reason:</strong> {appt.declineReason}
@@ -1862,10 +1747,11 @@ export default function PatientPortalApp() {
                     <input
                       type="password"
                       required
-                      minLength={4}
+                      minLength={12}
+                      maxLength={128}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="At least 4 characters"
+                      placeholder="At least 12 characters"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:bg-white focus:outline-none"
                     />
                   </div>

@@ -1,0 +1,82 @@
+[
+  {
+    "stem": "01-system-architecture",
+    "title": "System architecture and proposed deployment",
+    "width_in": 6.3,
+    "height_in": 6.389,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "02-context-dfd",
+    "title": "Context data-flow diagram",
+    "width_in": 6.3,
+    "height_in": 6.25,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "03-level1-dfd",
+    "title": "Level 1 data-flow diagram",
+    "width_in": 6.3,
+    "height_in": 7.0,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "04-appointment-refinement",
+    "title": "Appointment management refinement (process 2.0)",
+    "width_in": 6.3,
+    "height_in": 6.899,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "05-recovery-sequence",
+    "title": "Manager-assisted recovery sequence (process 5.0)",
+    "width_in": 6.3,
+    "height_in": 7.0,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "06-uml-use-cases",
+    "title": "UML use-case view of implemented capabilities",
+    "width_in": 6.3,
+    "height_in": 6.945,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "07-core-erd",
+    "title": "Core clinical entity\u2013relationship diagram",
+    "width_in": 6.3,
+    "height_in": 7.0,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "08-security-operations-erd",
+    "title": "Supporting security and operational entities",
+    "width_in": 6.3,
+    "height_in": 7.0,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "09-rad-model",
+    "title": "RAD development model and verification boundary",
+    "width_in": 6.3,
+    "height_in": 6.528,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  },
+  {
+    "stem": "10-interface-wireframes",
+    "title": "Illustrative interface layouts based on implemented components",
+    "width_in": 6.3,
+    "height_in": 6.942,
+    "dpi": 350,
+    "minimum_body_font_pt": 10
+  }
+]

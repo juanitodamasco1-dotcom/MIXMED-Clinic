@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1050" viewBox="0 0 2600 1050"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#445566"/></marker></defs>
+<line x1="148.0" y1="525.0" x2="213.1538461538462" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="117.54189370053923" y1="576.0435509284787" x2="246.237651272226" y2="814.5561429569973" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="334.1538461538462" y1="525.0" x2="399.3076923076923" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="303.6957398543854" y1="818.9564490715213" x2="432.39149742607214" y2="580.4438570430027" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="489.84958600823154" y1="473.9564490715213" x2="618.5453435799183" y2="235.4438570430027" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="489.84958600823154" y1="576.0435509284787" x2="618.5453435799183" y2="814.5561429569973" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="520.3076923076924" y1="525.0" x2="585.4615384615385" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="676.0034321620777" y1="231.04355092847868" x2="804.6991897337645" y2="469.5561429569973" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="706.4615384615385" y1="525.0" x2="771.6153846153846" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="691.0042364186843" y1="830.57768588062" x2="974.5590588502621" y2="567.820789474499" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="892.6153846153846" y1="525.0" x2="957.7692307692308" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1078.769230769231" y1="525.0" x2="1143.923076923077" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1264.923076923077" y1="525.0" x2="1330.076923076923" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1234.4649706236162" y1="576.0435509284787" x2="1363.160728195303" y2="814.5561429569973" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1451.076923076923" y1="525.0" x2="1516.2307692307693" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1420.6188167774624" y1="576.0435509284787" x2="1549.314574349149" y2="814.5561429569973" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1451.076923076923" y1="870.0" x2="1516.2307692307693" y2="870.0" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1637.2307692307693" y1="525.0" x2="1702.3846153846155" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1606.7726629313086" y1="818.9564490715213" x2="1735.4684205029953" y2="580.4438570430027" stroke="#6f7e89" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1792.9265090851547" y1="473.9564490715213" x2="1921.6222666568415" y2="235.4438570430027" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1792.9265090851547" y1="576.0435509284787" x2="1921.6222666568415" y2="814.5561429569973" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1979.080355239001" y1="231.0435509284787" x2="2107.7761128106877" y2="469.5561429569973" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1979.080355239001" y1="818.9564490715213" x2="2107.7761128106877" y2="580.4438570430027" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="2195.6923076923076" y1="525.0" x2="2260.846153846154" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="2381.846153846154" y1="525.0" x2="2447.0" y2="525.0" stroke="#163d61" stroke-width="4" marker-end="url(#arrow)"/>
+<circle cx="90.0" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="90.0" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">1</text>
+<text x="90.0" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">7d</text>
+<circle cx="276.1538461538462" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="276.1538461538462" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">2</text>
+<text x="276.1538461538462" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">6d</text>
+<circle cx="276.1538461538462" cy="870" r="58" fill="white" stroke="#163d61" stroke-width="4"/>
+<text x="276.1538461538462" y="858" text-anchor="middle" font-family="Arial" font-size="34">3</text>
+<text x="276.1538461538462" y="905" text-anchor="middle" font-family="Arial" font-size="29">5d</text>
+<circle cx="462.3076923076923" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="462.3076923076923" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">4</text>
+<text x="462.3076923076923" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">5d</text>
+<circle cx="648.4615384615385" cy="180" r="58" fill="white" stroke="#163d61" stroke-width="4"/>
+<text x="648.4615384615385" y="168" text-anchor="middle" font-family="Arial" font-size="34">5</text>
+<text x="648.4615384615385" y="215" text-anchor="middle" font-family="Arial" font-size="29">8d</text>
+<circle cx="648.4615384615385" cy="870" r="58" fill="white" stroke="#163d61" stroke-width="4"/>
+<text x="648.4615384615385" y="858" text-anchor="middle" font-family="Arial" font-size="34">6</text>
+<text x="648.4615384615385" y="905" text-anchor="middle" font-family="Arial" font-size="29">9d</text>
+<circle cx="648.4615384615385" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="648.4615384615385" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">7</text>
+<text x="648.4615384615385" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">9d</text>
+<circle cx="834.6153846153846" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="834.6153846153846" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">8</text>
+<text x="834.6153846153846" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">6d</text>
+<circle cx="1020.7692307692308" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1020.7692307692308" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">9</text>
+<text x="1020.7692307692308" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">12d</text>
+<circle cx="1206.923076923077" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1206.923076923077" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">10</text>
+<text x="1206.923076923077" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">11d</text>
+<circle cx="1393.076923076923" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1393.076923076923" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">11</text>
+<text x="1393.076923076923" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">15d</text>
+<circle cx="1393.076923076923" cy="870" r="58" fill="white" stroke="#163d61" stroke-width="4"/>
+<text x="1393.076923076923" y="858" text-anchor="middle" font-family="Arial" font-size="34">12</text>
+<text x="1393.076923076923" y="905" text-anchor="middle" font-family="Arial" font-size="29">13d</text>
+<circle cx="1579.2307692307693" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1579.2307692307693" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">13</text>
+<text x="1579.2307692307693" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">11d</text>
+<circle cx="1579.2307692307693" cy="870" r="58" fill="white" stroke="#163d61" stroke-width="4"/>
+<text x="1579.2307692307693" y="858" text-anchor="middle" font-family="Arial" font-size="34">14</text>
+<text x="1579.2307692307693" y="905" text-anchor="middle" font-family="Arial" font-size="29">8d</text>
+<circle cx="1765.3846153846155" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1765.3846153846155" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">15</text>
+<text x="1765.3846153846155" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">10d</text>
+<circle cx="1951.5384615384617" cy="180.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1951.5384615384617" y="168.0" text-anchor="middle" font-family="Arial" font-size="34">16</text>
+<text x="1951.5384615384617" y="215.0" text-anchor="middle" font-family="Arial" font-size="29">6d</text>
+<circle cx="1951.5384615384617" cy="870.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="1951.5384615384617" y="858.0" text-anchor="middle" font-family="Arial" font-size="34">17</text>
+<text x="1951.5384615384617" y="905.0" text-anchor="middle" font-family="Arial" font-size="29">6d</text>
+<circle cx="2137.6923076923076" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="2137.6923076923076" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">18</text>
+<text x="2137.6923076923076" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">4d</text>
+<circle cx="2323.846153846154" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="2323.846153846154" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">19</text>
+<text x="2323.846153846154" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">3d</text>
+<circle cx="2510.0" cy="525.0" r="58" fill="#e6eff6" stroke="#163d61" stroke-width="4"/>
+<text x="2510.0" y="513.0" text-anchor="middle" font-family="Arial" font-size="34">20</text>
+<text x="2510.0" y="560.0" text-anchor="middle" font-family="Arial" font-size="29">3d</text>
+<text x="1300.0" y="1020" text-anchor="middle" font-family="Arial" font-size="29">Node: ID / duration. Bold = critical. Redundant precedence arrows omitted; full dependencies are in the timetable.</text>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "architecture": {
+    "file": "01-system-architecture.png",
+    "title": "System architecture and proposed deployment",
+    "caption": "Two independent Next.js portals use same-origin HTTPS APIs and share Supabase PostgreSQL through server-only TLS connections. The private clinic schema contains nine tables. The Vercel boundary describes the deployment target, not evidence of a live deployment."
+  },
+  "context": {
+    "file": "02-context-dfd.png",
+    "title": "Context data-flow diagram",
+    "caption": "Patients and clinic staff exchange account, booking, record, file and bulletin data with the system. Managers inherit staff functions and additionally provision staff and issue patient recovery codes."
+  },
+  "dfd-level1": {
+    "file": "03-level1-clear.png",
+    "title": "Level 1 data-flow diagram",
+    "caption": "Read each row from the actor to the process. The arrow pointing back shows what the actor receives. D1–D8 identify shared data stores."
+  },
+  "dfd-appointment": {
+    "file": "04-appointment-clear.png",
+    "title": "Appointment management refinement",
+    "caption": "Level 2 expands process 2.0 from Level 1. The four sections show booking, staff decisions, cancellation, and status lookup. D3 is the shared appointment store. D7 records action metadata."
+  },
+  "dfd-recovery": {
+    "file": "05-recovery-sequence.png",
+    "title": "Manager-assisted recovery sequence",
+    "caption": "Managers confirm their password to issue single-use, 15-minute recovery codes; only code digests are stored. Redemption rechecks validity under locks and atomically changes the password, revokes sessions and consumes all user recovery codes. Clinic identity verification and code handover occur outside the application."
+  },
+  "usecase": {
+    "file": "06-uml-use-cases.png",
+    "title": "UML use-case view",
+    "caption": "Patient and clinic-staff actors specialize the portal user; manager specializes clinic staff. Provisioning staff and issuing recovery codes require the manager capability. Existing medical charts can be retrieved and deleted, but are not editable."
+  },
+  "erd-core": {
+    "file": "07-core-erd.png",
+    "title": "Core clinical entity–relationship diagram",
+    "caption": "Solid lines denote physical FKs among users, appointments, medical_records and announcements. The legend gives precise optionality, multiplicity and delete behavior. Selected attributes are shown; full definitions appear in the data dictionary."
+  },
+  "erd-support": {
+    "file": "08-security-operations-erd.png",
+    "title": "Supporting security and operational entities",
+    "caption": "Sessions and reset tokens reference users through required cascading FKs. Audit actor attribution is logical, with no physical FK, and is drawn dashed. Rate-limit and migration keys are independent. The repeated users box connects this view to the core ERD."
+  },
+  "rad": {
+    "file": "09-rad-model.png",
+    "title": "RAD development model",
+    "caption": "Requirements, user design, construction and cutover/verification are organized with iterative design feedback. Local checks remain distinct from live deployment, clinic UAT and handover."
+  },
+  "wireframes": {
+    "file": "10-interface-wireframes.png",
+    "title": "Illustrative interface layouts",
+    "caption": "This composite depicts implemented patient and staff navigation and content. It is an explanatory wireframe derived from React components, not a screenshot. Placeholder labels and empty counts contain no patient data."
+  },
+  "dfd-level3": {
+    "file": "11-level3-dfd.png",
+    "title": "Level 3 data-flow diagram: submit appointment request",
+    "caption": "Process 2.2 is decomposed into patient locking, duplicate checking, pending booking creation and audit recording. Booking and audit metadata are committed together."
+  }
+}

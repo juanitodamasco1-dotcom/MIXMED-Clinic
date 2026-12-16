@@ -1,0 +1,40 @@
+erDiagram
+  users ||--o{ appointments : "R1 patient_id / CASCADE"
+  users |o--o{ appointments : "R2 handled_by / SET NULL"
+  users ||--o{ medical_records : "R3 patient_id / CASCADE"
+  users |o--o{ medical_records : "R4 staff_id / SET NULL"
+  appointments |o--o{ medical_records : "R5 appointment_id / SET NULL"
+  users |o--o{ announcements : "R6 author_id / SET NULL"
+  users { bigint id PK
+    varchar full_name
+    varchar password_hash
+    varchar role
+    smallint can_manage_staff
+    timestamptz last_seen_announcements_at
+    timestamptz last_seen_appointments_at
+    timestamptz last_seen_records_at
+  }
+  appointments { bigint id PK
+    bigint patient_id FK
+    bigint handled_by FK "nullable"
+    date appointment_date
+    varchar appointment_time
+    varchar status
+  }
+  medical_records { bigint id PK
+    bigint patient_id FK
+    bigint staff_id FK "nullable"
+    bigint appointment_id FK "nullable"
+    varchar diagnosis
+    text clinical_notes
+    text prescription
+    text attachment_data
+  }
+  announcements { bigint id PK
+    bigint author_id FK "nullable"
+    varchar title
+    varchar category
+    smallint is_pinned
+    text body
+    date posted_date
+  }

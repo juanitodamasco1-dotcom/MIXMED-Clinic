@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title description"><title id="title">Illustrative PERT/CPM Gantt Chart</title><desc id="description">Twenty estimated activities over 108 working-day offsets. Coral bars identify critical activities; blue bars identify other activities. Dashed lines mark available slack. No actual project dates or completion status are represented.</desc><rect width="1600" height="1040" fill="#ffffff"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="54" font-size="31" font-weight="700" fill="#173449">Illustrative PERT/CPM Gantt Chart</text>
+<text x="36" y="88" font-size="18" fill="#4c6271">MixMed Clinic Medical Record and Appointment Management System</text>
+<text x="36" y="117" font-size="17" fill="#4c6271">Planning estimates only · Day-zero offsets · 108 estimated working days · No actual completion claims</text>
+<rect x="36" y="139" width="18" height="13" rx="3" fill="#c95442"/><text x="63" y="151" font-size="15" fill="#374e5f">Critical activity</text><rect x="223" y="139" width="18" height="13" rx="3" fill="#326b96"/><text x="250" y="151" font-size="15" fill="#374e5f">Other activity</text><line x1="403" y1="145" x2="436" y2="145" stroke="#7e91a0" stroke-width="2" stroke-dasharray="5 4"/><text x="446" y="151" font-size="15" fill="#374e5f">Available slack</text>
+<text x="36" y="183" font-size="15" font-weight="700" fill="#173449">ID</text><text x="82" y="183" font-size="15" font-weight="700" fill="#173449">ACTIVITY</text><text x="650" y="183" text-anchor="end" font-size="15" font-weight="700" fill="#173449">ET</text><text x="700" y="167" font-size="14" fill="#4c6271">Estimated working-day offsets</text>
+<rect x="24" y="194" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="215" font-size="16" fill="#284557">1</text><text x="82" y="215" font-size="16" fill="#284557">Requirements review and scope definition</text><text x="650" y="215" text-anchor="end" font-size="16" fill="#284557">7d</text>
+<rect x="24" y="225" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="246" font-size="16" fill="#284557">2</text><text x="82" y="246" font-size="16" fill="#284557">Two-portal architecture planning</text><text x="650" y="246" text-anchor="end" font-size="16" fill="#284557">6d</text>
+<rect x="24" y="256" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="277" font-size="16" fill="#284557">3</text><text x="82" y="277" font-size="16" fill="#284557">Non-functional and security requirements</text><text x="650" y="277" text-anchor="end" font-size="16" fill="#284557">5d</text>
+<rect x="24" y="287" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="308" font-size="16" fill="#284557">4</text><text x="82" y="308" font-size="16" fill="#284557">Requirements documentation</text><text x="650" y="308" text-anchor="end" font-size="16" fill="#284557">5d</text>
+<rect x="24" y="318" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="339" font-size="16" fill="#284557">5</text><text x="82" y="339" font-size="16" fill="#284557">Next.js and server API architecture design</text><text x="650" y="339" text-anchor="end" font-size="16" fill="#284557">8d</text>
+<rect x="24" y="349" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="370" font-size="16" fill="#284557">6</text><text x="82" y="370" font-size="16" fill="#284557">Patient and staff interface design</text><text x="650" y="370" text-anchor="end" font-size="16" fill="#284557">9d</text>
+<rect x="24" y="380" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="401" font-size="16" fill="#284557">7</text><text x="82" y="401" font-size="16" fill="#284557">Private PostgreSQL database design</text><text x="650" y="401" text-anchor="end" font-size="16" fill="#284557">9d</text>
+<rect x="24" y="411" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="432" font-size="16" fill="#284557">8</text><text x="82" y="432" font-size="16" fill="#284557">System and data-flow modeling</text><text x="650" y="432" text-anchor="end" font-size="16" fill="#284557">6d</text>
+<rect x="24" y="442" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="463" font-size="16" fill="#284557">9</text><text x="82" y="463" font-size="16" fill="#284557">Authentication, sessions and recovery module</text><text x="650" y="463" text-anchor="end" font-size="16" fill="#284557">12d</text>
+<rect x="24" y="473" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="494" font-size="16" fill="#284557">10</text><text x="82" y="494" font-size="16" fill="#284557">Patient profile and registry module</text><text x="650" y="494" text-anchor="end" font-size="16" fill="#284557">11d</text>
+<rect x="24" y="504" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="525" font-size="16" fill="#284557">11</text><text x="82" y="525" font-size="16" fill="#284557">Medical record and attachment module</text><text x="650" y="525" text-anchor="end" font-size="16" fill="#284557">15d</text>
+<rect x="24" y="535" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="556" font-size="16" fill="#284557">12</text><text x="82" y="556" font-size="16" fill="#284557">Appointment request and status module</text><text x="650" y="556" text-anchor="end" font-size="16" fill="#284557">13d</text>
+<rect x="24" y="566" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="587" font-size="16" fill="#284557">13</text><text x="82" y="587" font-size="16" fill="#284557">Diagnosis and printable prescription summaries</text><text x="650" y="587" text-anchor="end" font-size="16" fill="#284557">11d</text>
+<rect x="24" y="597" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="618" font-size="16" fill="#284557">14</text><text x="82" y="618" font-size="16" fill="#284557">In-app announcements and unread notifications</text><text x="650" y="618" text-anchor="end" font-size="16" fill="#284557">8d</text>
+<rect x="24" y="628" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="649" font-size="16" fill="#284557">15</text><text x="82" y="649" font-size="16" fill="#284557">Functional and integration verification</text><text x="650" y="649" text-anchor="end" font-size="16" fill="#284557">10d</text>
+<rect x="24" y="659" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="680" font-size="16" fill="#284557">16</text><text x="82" y="680" font-size="16" fill="#284557">Performance validation planning and execution</text><text x="650" y="680" text-anchor="end" font-size="16" fill="#284557">6d</text>
+<rect x="24" y="690" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="711" font-size="16" fill="#284557">17</text><text x="82" y="711" font-size="16" fill="#284557">Security control verification</text><text x="650" y="711" text-anchor="end" font-size="16" fill="#284557">6d</text>
+<rect x="24" y="721" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="742" font-size="16" fill="#284557">18</text><text x="82" y="742" font-size="16" fill="#284557">Hosted environment and migration setup</text><text x="650" y="742" text-anchor="end" font-size="16" fill="#284557">4d</text>
+<rect x="24" y="752" width="1530" height="31" fill="#ffffff"/>
+<text x="38" y="773" font-size="16" fill="#284557">19</text><text x="82" y="773" font-size="16" fill="#284557">Authorized account and runtime role setup</text><text x="650" y="773" text-anchor="end" font-size="16" fill="#284557">3d</text>
+<rect x="24" y="783" width="1530" height="31" fill="#f2f6f9"/>
+<text x="38" y="804" font-size="16" fill="#284557">20</text><text x="82" y="804" font-size="16" fill="#284557">Hosted acceptance and deployment cutover</text><text x="650" y="804" text-anchor="end" font-size="16" fill="#284557">3d</text>
+<line x1="700" y1="194" x2="700" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="700" y="184" text-anchor="middle" font-size="14" fill="#526a7b">0</text>
+<line x1="790" y1="194" x2="790" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="790" y="184" text-anchor="middle" font-size="14" fill="#526a7b">12</text>
+<line x1="880" y1="194" x2="880" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="880" y="184" text-anchor="middle" font-size="14" fill="#526a7b">24</text>
+<line x1="970" y1="194" x2="970" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="970" y="184" text-anchor="middle" font-size="14" fill="#526a7b">36</text>
+<line x1="1060" y1="194" x2="1060" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1060" y="184" text-anchor="middle" font-size="14" fill="#526a7b">48</text>
+<line x1="1150" y1="194" x2="1150" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1150" y="184" text-anchor="middle" font-size="14" fill="#526a7b">60</text>
+<line x1="1240" y1="194" x2="1240" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1240" y="184" text-anchor="middle" font-size="14" fill="#526a7b">72</text>
+<line x1="1330" y1="194" x2="1330" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1330" y="184" text-anchor="middle" font-size="14" fill="#526a7b">84</text>
+<line x1="1420" y1="194" x2="1420" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1420" y="184" text-anchor="middle" font-size="14" fill="#526a7b">96</text>
+<line x1="1510" y1="194" x2="1510" y2="815" stroke="#d8e2e9" stroke-width="1"/><text x="1510" y="184" text-anchor="middle" font-size="14" fill="#526a7b">108</text>
+<rect x="700" y="200" width="52.5" height="19" rx="4" fill="#c95442"/>
+<rect x="752.5" y="231" width="45" height="19" rx="4" fill="#c95442"/>
+<line x1="790" y1="271" x2="797.5" y2="271" stroke="#7e91a0" stroke-width="2" stroke-dasharray="4 3"/><line x1="797.5" y1="265" x2="797.5" y2="277" stroke="#7e91a0"/>
+<rect x="752.5" y="262" width="37.5" height="19" rx="4" fill="#326b96"/>
+<rect x="797.5" y="293" width="37.5" height="19" rx="4" fill="#c95442"/>
+<line x1="895" y1="333" x2="902.5" y2="333" stroke="#7e91a0" stroke-width="2" stroke-dasharray="4 3"/><line x1="902.5" y1="327" x2="902.5" y2="339" stroke="#7e91a0"/>
+<rect x="835" y="324" width="60" height="19" rx="4" fill="#326b96"/>
+<line x1="902.5" y1="364" x2="947.5" y2="364" stroke="#7e91a0" stroke-width="2" stroke-dasharray="4 3"/><line x1="947.5" y1="358" x2="947.5" y2="370" stroke="#7e91a0"/>
+<rect x="835" y="355" width="67.5" height="19" rx="4" fill="#326b96"/>
+<rect x="835" y="386" width="67.5" height="19" rx="4" fill="#c95442"/>
+<rect x="902.5" y="417" width="45" height="19" rx="4" fill="#c95442"/>
+<rect x="947.5" y="448" width="90" height="19" rx="4" fill="#c95442"/>
+<rect x="1037.5" y="479" width="82.5" height="19" rx="4" fill="#c95442"/>
+<rect x="1120" y="510" width="112.5" height="19" rx="4" fill="#c95442"/>
+<line x1="1217.5" y1="550" x2="1255" y2="550" stroke="#7e91a0" stroke-width="2" stroke-dasharray="4 3"/><line x1="1255" y1="544" x2="1255" y2="556" stroke="#7e91a0"/>
+<rect x="1120" y="541" width="97.5" height="19" rx="4" fill="#326b96"/>
+<rect x="1232.5" y="572" width="82.5" height="19" rx="4" fill="#c95442"/>
+<line x1="1292.5" y1="612" x2="1315" y2="612" stroke="#7e91a0" stroke-width="2" stroke-dasharray="4 3"/><line x1="1315" y1="606" x2="1315" y2="618" stroke="#7e91a0"/>
+<rect x="1232.5" y="603" width="60" height="19" rx="4" fill="#326b96"/>
+<rect x="1315" y="634" width="75" height="19" rx="4" fill="#c95442"/>
+<rect x="1390" y="665" width="45" height="19" rx="4" fill="#c95442"/>
+<rect x="1390" y="696" width="45" height="19" rx="4" fill="#c95442"/>
+<rect x="1435" y="727" width="30" height="19" rx="4" fill="#c95442"/>
+<rect x="1465" y="758" width="22.5" height="19" rx="4" fill="#c95442"/>
+<rect x="1487.5" y="789" width="22.5" height="19" rx="4" fill="#c95442"/>
+<line x1="36" y1="844" x2="1554" y2="844" stroke="#b9cbd7"/><text x="36" y="877" font-size="19" font-weight="700" fill="#173449">Critical paths</text>
+<text x="36" y="908" font-size="17" fill="#334f61">A: 1 → 2 → 4 → 7 → 8 → 9 → 10 → 11 → 13 → 15 → 16 → 18 → 19 → 20  (108 days)</text>
+<text x="36" y="937" font-size="17" fill="#334f61">B: 1 → 2 → 4 → 7 → 8 → 9 → 10 → 11 → 13 → 15 → 17 → 18 → 19 → 20  (108 days)</text>
+<text x="36" y="982" font-size="15" fill="#526a7b">ET = (OT + 4MT + PT) / 6. Finish-to-start dependencies; zero lag; sufficient parallel resources assumed.</text><text x="36" y="1008" font-size="15" fill="#526a7b">Original estimates and dependencies retained. Activity names reflect the implemented Next.js/PostgreSQL scope.</text></g></svg>

@@ -1,0 +1,7 @@
+flowchart TB
+  P[Patient] -->|Account, booking, record, bulletin and recovery input| SYS([0.0 MixMed Clinic system])
+  SYS -->|Session, profile, status, own records/files, notices and reset result| P
+  S[Clinic staff] -->|Credentials, appointment decisions, charts/files and notices| SYS
+  SYS -->|Session, queue, registry, archive and action results| S
+  M[Clinic manager: staff specialization] -->|Staff account input, patient ID and manager password| SYS
+  SYS -->|Provisioning result and one-time recovery code| M

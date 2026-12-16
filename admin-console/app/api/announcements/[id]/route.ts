@@ -1,3 +1,6 @@
+import { InputError, readJson, positiveId } from "@/lib/validation";
+import type { ResultSetHeader } from "@/lib/db";
+import { auditEvent } from "@/lib/security";
 import { NextResponse } from "next/server";
 import { getAuthenticatedStaff } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -13,22 +16,36 @@ export async function PATCH(
     }
 
     const { id } = await ctx.params;
-    const annId = Number.parseInt(id, 10);
+    const annId = positiveId(id);
     if (!Number.isFinite(annId)) {
       return NextResponse.json({ error: "Invalid announcement ID." }, { status: 400 });
     }
 
-    const body = await request.json();
-    const isPinned = body?.isPinned ? 1 : 0;
+    const body = await readJson(request);
+    if (typeof body.isPinned !== "boolean") throw new InputError("Invalid pinned flag.");
+    const isPinned = body.isPinned ? 1 : 0;
 
     const { pool } = await getDb();
-    await pool.execute(
-      "UPDATE announcements SET is_pinned = ?, updated_at = NOW() WHERE id = ?",
-      [isPinned, annId]
-    );
-    return NextResponse.json({ ok: true });
+    const connection = await pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      const [result] = await connection.execute<ResultSetHeader>(
+        "UPDATE clinic.announcements SET is_pinned = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+        [isPinned, annId]
+      );
+      if (!result.affectedRows) throw new InputError("Announcement not found.", 404);
+      await auditEvent({ actorId: staff.id, action: "announcement.pin", resourceType: "announcement", resourceId: annId }, connection);
+      await connection.commit();
+      return NextResponse.json({ ok: true });
+    } catch (err) {
+      await connection.rollback();
+      throw err;
+    } finally {
+      connection.release();
+    }
   } catch (err) {
-    console.error("[admin patch announcement]", err);
+    if (err instanceof InputError) return NextResponse.json({ error: err.message }, { status: err.status });
+    console.error("[admin patch announcement]");
     return NextResponse.json({ error: "Failed to update announcement." }, { status: 500 });
   }
 }
@@ -44,16 +61,29 @@ export async function DELETE(
     }
 
     const { id } = await ctx.params;
-    const annId = Number.parseInt(id, 10);
+    const annId = positiveId(id);
     if (!Number.isFinite(annId)) {
       return NextResponse.json({ error: "Invalid announcement ID." }, { status: 400 });
     }
 
     const { pool } = await getDb();
-    await pool.execute("DELETE FROM announcements WHERE id = ?", [annId]);
-    return NextResponse.json({ ok: true });
+    const connection = await pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      const [result] = await connection.execute<ResultSetHeader>("DELETE FROM clinic.announcements WHERE id = ?", [annId]);
+      if (!result.affectedRows) throw new InputError("Announcement not found.", 404);
+      await auditEvent({ actorId: staff.id, action: "announcement.delete", resourceType: "announcement", resourceId: annId }, connection);
+      await connection.commit();
+      return NextResponse.json({ ok: true });
+    } catch (err) {
+      await connection.rollback();
+      throw err;
+    } finally {
+      connection.release();
+    }
   } catch (err) {
-    console.error("[admin delete announcement]", err);
+    if (err instanceof InputError) return NextResponse.json({ error: err.message }, { status: err.status });
+    console.error("[admin delete announcement]");
     return NextResponse.json({ error: "Failed to delete announcement." }, { status: 500 });
   }
 }

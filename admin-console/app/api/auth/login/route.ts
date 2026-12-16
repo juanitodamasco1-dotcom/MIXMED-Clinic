@@ -1,44 +1,52 @@
+import { readJson, InputError } from "@/lib/validation";
 import { NextResponse } from "next/server";
-import type { RowDataPacket } from "mysql2/promise";
+import type { RowDataPacket } from "@/lib/db";
 import { createAdminSession } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { verifyPassword } from "@/lib/password";
+import { DUMMY_PASSWORD_HASH, MAX_PASSWORD_LENGTH, verifyPassword } from "@/lib/password";
+
+import { enforceRateLimit } from "@/lib/security";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = await readJson(request);
     const fullName = String(body?.fullName ?? "").trim();
     const password = String(body?.password ?? "");
 
-    if (!fullName || !password) {
+    if (!fullName || fullName.length > 120 || !password || password.length > MAX_PASSWORD_LENGTH) {
       return NextResponse.json(
         { error: "Please enter both staff name and password." },
         { status: 400 }
       );
     }
 
+    const limited = await enforceRateLimit(request, "admin-login", fullName);
+    if (limited) return limited;
+
     const { pool } = await getDb();
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT id, full_name, password_hash
-       FROM users
+       FROM clinic.users
        WHERE LOWER(full_name) = LOWER(?) AND role = 'admin'
        LIMIT 1`,
       [fullName]
     );
 
-    if (rows.length === 0 || !verifyPassword(password, String(rows[0].password_hash))) {
+    const passwordMatches = verifyPassword(password, rows.length ? String(rows[0].password_hash) : DUMMY_PASSWORD_HASH);
+    if (rows.length === 0 || !passwordMatches) {
       return NextResponse.json(
-        { error: "Invalid staff credentials. Please verify your staff name and password." },
+        { error: "Staff account not found or incorrect password. Please check your staff name and password." },
         { status: 401 }
       );
     }
 
-    await createAdminSession(Number(rows[0].id));
+    await createAdminSession(Number(rows[0].id), String(rows[0].password_hash));
     return NextResponse.json({ ok: true, fullName: String(rows[0].full_name) });
-  } catch (err) {
-    console.error("[admin login]", err);
+  } catch (error) {
+    if (error instanceof InputError) return NextResponse.json({ error: error.message }, { status: error.status });
+    console.error("Authentication failed unexpectedly.");
     return NextResponse.json(
-      { error: "Database connection failed. Ensure PHIDE MySQL/MariaDB is running." },
+      { error: "Unable to sign in right now. Please try again." },
       { status: 500 }
     );
   }

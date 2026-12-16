@@ -1,0 +1,15 @@
+flowchart TD
+  P[Patient] -->|Booking| V([2.1 Validate session, owner and future schedule])
+  V -->|Valid request| B([2.2 Lock patient and check duplicate])
+  U[(D1 users)] -->|Patient lock/identity| B
+  B -->|Pending booking| A[(D3 appointments)]
+  S[Clinic staff] -->|Decision and reason| T([2.3 Update status])
+  T -->|Accepted, Declined or Done| A
+  P -->|Cancel request| C([2.4 Cancel own Pending request])
+  C -->|Cancelled| A
+  A -->|Visit data| R([2.5 Retrieve authorized status])
+  R -->|Own visit status| P
+  R -->|Clinic queue| S
+  B -->|Metadata| D[(D7 audit_logs)]
+  T -->|Metadata| D
+  C -->|Metadata| D

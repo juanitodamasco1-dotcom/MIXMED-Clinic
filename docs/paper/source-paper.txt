@@ -1,0 +1,669 @@
+_________________________________________________
+Medical Record and Appointment Management System
+
+
+
+Prepared By
+Group Member:Bello, Sherelyn B.Damasco, JuanitoMalata, Julia Michelle
+
+CHAPTER IINTRODUCTION
+	Medical Record Management Systems have become important in modern healthcare because they help store, manage, and access patient information easily. Many hospitals and clinics are now using electronic systems instead of manual record-keeping. According to Menachemi and Collum (2011), electronic medical record systems improve the quality of care and reduce medical errors by providing accurate and complete patient information. In addition, Kruse et al. (2018) stated that these systems allow patients to access their medical records and improve communication with healthcare providers. Current trends also show that integrating features such as appointment scheduling helps improve service efficiency and patient convenience (Zhao et al., 2017).
+Despite these advancements, several challenges are still present in many healthcare institutions. One major issue is the continued use of manual or paper-based systems, which can lead to lost or damaged records (Dela Cruz et al., 2022). Another problem is the slow retrieval of patient information, which can delay treatment and reduce efficiency. There is also limited access for patients to view their own medical history, making it difficult to monitor their health (Santos et al., 2021). In addition, the lack of an organized appointment scheduling system results in long waiting times and overcrowding (Reyes et al., 2023). Lastly, concerns about data security and privacy remain a challenge when using digital systems (Boonstra & Broekhuis, 2010).
+To address these challenges, several solutions can be implemented. First, developing a digital Medical Record Management System can help reduce the risk of lost records and improve data organization (Dela Cruz et al., 2022). Second, using a centralized database allows faster retrieval of patient information and supports better decision-making (Campanella et al., 2016). Third, providing patient accounts enables users to access and monitor their medical history anytime (Santos et al., 2021). Fourth, integrating an online appointment scheduling system can reduce waiting time and improve service efficiency (Zhao et al., 2017). Finally, implementing strong security measures can protect patient data and ensure privacy (Boonstra & Broekhuis, 2010). These solutions aim to improve the overall quality and efficiency of healthcare servicesObjective of the studyTo develop a Medical Record and Appointment system that improves the storage, access, and management of patient records, while providing an integrated appointment scheduling feature.
+To develop a system that securely stores and manages patient medical records to prevent data loss or damage
+To design a system that allows fast retrieval of patient information to improve service efficiency
+To provide a feature that enables patients to access and view their medical history
+To implement an online appointment scheduling feature to reduce waiting time and improve patient flow
+To incorporate security features that protect patient data and ensure privacy
+BenefitsBenefits for Patients (Customers)
+Convenient Access to Health Records: Patients get secure personal accounts to view their medical histories, diagnoses, treatments, and clinical notes anytime without physically requesting paper files.
+Reduced Waiting Times & Overcrowding: The online appointment booking feature eliminates long queues at clinics, streamlining consultations.
+Timely Reminders & Updates: Automatic notifications and unread badge alerts keep patients informed about booking confirmations, status changes (accepted/declined), and clinic announcements.
+Improved Health Self-Monitoring: Direct digital access to their own medical data helps patients monitor their health conditions and communicate better with healthcare providers.
+Benefits for Doctors & Healthcare Providers
+Faster Information Retrieval: Digital records allow doctors to search, retrieve, and view complete patient medical histories instantly during consultations.
+Better Clinical Decision-Making: Access to accurate and organized patient details (such as blood type, past conditions, and allergies) supports reliable clinical evaluations.
+Streamlined Consultation Management: Doctors can easily log diagnosis notes, attach digital lab/medical documents, issue prescriptions, and update treatment plans within a unified workflow.
+Minimized Medical Errors: Transitioning from manual handwriting to digital entry reduces inaccuracies and documentation mistakes.
+Benefits for Admin Staff & Clinic Operations
+(Minimization) Elimination of Paper-Based Inefficiencies: Eliminates lost, damaged, or misplaced physical charts through centralized digital storage.
+Efficient Schedule Management: Administrators can easily track incoming booking requests, accept or decline them with custom notes, and manage doctor availability schedules.
+Broadcast Capabilities: Staff can publish clinic announcements and notices directly to patient dashboards.
+Enhanced Data Security & Organization: Centralized database storage with authentication controls safeguards patient privacy and prevents unauthorized access or data loss.
+Scope and LimitationScope
+The system covers the overall development of a digital platform to manage patient records and streamline appointment scheduling.
+Patients can register, log in, and view their personal medical history through a secure online portal.
+Patients can book consultation appointments online and receive status notifications regarding their bookings.
+Patients can view clinic announcements and bulletin updates directly on their account dashboard.
+Patients can manage their profile details and update their account credentials through pop-up interfaces.
+(Staff/Doctor) Healthcare providers can input, update, search, and retrieve patient information efficiently and accurately.
+Clinic administrators can manage appointment requests by accepting or declining them with detailed note reasons.
+Clinic administrators can attach, store, and manage laboratory or medical documents in Base64 format.
+The system tracks unread updates using dynamic notification badges for appointments, announcements, and medical charts.
+The system operates on standard hardware devices such as desktop computers and mobile devices.
+The platform relies on software components including modern web browsers, database storage engines, and development tools.
+The application functions as a client-side Single-Page Application (SPA) utilizing browser-native Web Storage (localStorage).
+Limitations
+The study is limited to the target facility and does not resolve paper-based record issues in unstudied healthcare facilities.
+System performance and responsiveness may still be affected by external internet connectivity issues.
+Patient access is restricted to basic record viewing and does not support advanced personal health monitoring features.
+The appointment module is designed for standard clinic operations and cannot handle large-scale hospital scheduling or complex conflicts.
+The system does not support integrated telemedicine video platforms.
+The platform does not generate digital or e-prescriptions for patients.
+The system does not integrate with external third-party hospital systems or insurance databases.
+	
+CHAPTER II
+Local Literature	In the Philippines, many healthcare facilities still use manual record-keeping, which leads to inefficiencies. Dela Cruz et al. (2022) reported that manual systems result in lost records, delays in retrieving information, and inaccuracies in patient documentation, which can affect healthcare quality.
+Patient information systems have been introduced to improve access to records. Santos et al. (2021) observed that digital systems allow patients to view their medical history and monitor their health conditions, supporting better communication between patients and healthcare providers.
+The use of appointment scheduling systems in local healthcare institutions is also crucial. Reyes et al. (2023) found that integrating online appointment booking reduces waiting time, organizes patient flow, and enhances overall service efficiency in clinics and hospitals.
+Local studies also show that digital record management improves healthcare decision-making. Garcia et al. (2020) emphasized that storing patient information digitally allows providers to quickly access accurate data, which helps in making faster and more reliable decisions.
+But, some local healthcare facilities face limitations in adopting advanced systems. Torres et al. (2019) reported that lack of technical knowledge, inadequate hardware, and resistance to change are major obstacles, highlighting the need for user-friendly and accessible systems tailored to local needs.
+Local SystemsElectronic Medical Record System of Philippine General Hospital (PGH)
+The Philippine General Hospital (PGH) utilizes an Electronic Medical Record (EMR) system to improve the management of patient information. The system allows healthcare professionals to store, retrieve, and update patient records electronically. It helps reduce paperwork, improve record accuracy, and provide faster access to patient information during consultations. The system also supports better coordination among healthcare providers. However, its implementation is mainly limited to the hospital's internal operations and may not provide direct patient access to records.
+Community Health Information Tracking System (CHITS)
+The Community Health Information Tracking System (CHITS) is a locally developed electronic health record system designed for government health centers in the Philippines. It was developed by the University of the Philippines Manila to help healthcare workers manage patient information more efficiently. The system enables electronic recording of patient data, health services, and medical histories. CHITS improves the accuracy and accessibility of health information while reducing the dependence on paper-based records. However, its features are primarily focused on community health centers and public health services.
+KonsultaMD
+KonsultaMD is a Philippine healthcare platform that provides patients with access to medical consultations and healthcare services through digital technology. The system allows users to connect with healthcare professionals and manage health-related information online. It improves accessibility to healthcare services, especially for individuals who cannot easily visit healthcare facilities. The platform demonstrates the growing adoption of digital healthcare solutions in the country. However, its primary focus is teleconsultation rather than comprehensive medical record management.
+SeriousMD
+SeriousMD is a clinic management system used by many healthcare professionals in the Philippines. It provides features such as patient record management, appointment scheduling, and clinic administration tools. The system helps doctors organize patient information and improve clinic operations. Through its digital platform, healthcare providers can access patient records and schedules more efficiently. However, some advanced features may require subscription plans that may not be accessible to all healthcare facilities.
+RxBox Telehealth System
+The RxBox Telehealth System is a local healthcare technology project developed by the University of the Philippines. It is designed to support healthcare delivery in remote areas through digital communication and patient monitoring. The system allows healthcare workers to collect and transmit patient data for medical assessment. It demonstrates the use of technology in improving healthcare accessibility and patient care. However, its primary purpose is remote health monitoring rather than complete medical record management.CHAPTER IIIModelThe development of the MixMed Clinic System follows the Rapid Application Development (RAD) Model. RAD is an adaptive software development methodology that prioritizes rapid prototyping, quick user feedback, and iterative design over long planning cycles. This approach ensures that the functional requirements of both patients and clinic administrators are rapidly translated into working software components. Phase 1: Requirements Planning
+During this initial phase, the project scope and functional requirements for the MixMed Clinic system were established:
+Patient Module Requirements: User registration, password recovery, appointment request submission, personal clinical record viewing, and announcement bulletin access.
+Admin Module Requirements: Appointment request status management (accepting/declining with reason notes), patient medical chart logging with attachment support, and clinic notice publishing.
+System Constraints: Execution as a client-side Single-Page Application (SPA) utilizing browser-native Web Storage (localStorage) without requiring external database servers.
+Phase 2: User Design
+In the user design phase, visual layouts and structural wireframes were constructed using HTML5 and CSS3:
+Interface Styling: Application of dark navy backgrounds (#1e3d59) combined with frosted-glass containers (backdrop-filter: blur()), custom forms, and distinct action buttons.
+Dashboard Layout: Card-based dashboard grids equipped with red notification badge indicators (.badge-dot) for unread updates.
+Modal Overlay Design: Pop-up interfaces for profile detail modifications (#profileModal) and account password updates (#passwordModal).
+Phase 3: Construction
+The construction phase focused on writing the core JavaScript logic and data-handling engines:
+Authentication & View Controller: Implementation of view-switching functions (switchAuthView) and user identity validation routines (login, registerAccount, recoverPassword).
+Data Storage Engine: Development of CRUD (Create, Read, Update, Delete) handlers to read and write JSON strings across users, appointments, medicalCharts, and announcements keys in localStorage.
+Dynamic Operations: Integration of automatic age calculation (autoCalculateAge) and unread notification badge tracking (checkUpdatesAndBadges).
+Phase 4: Cutover and Testing
+The final phase involved rigorous testing, debugging, and system verification using Google Chrome Developer Tools:
+Data Integrity Checks: Inspecting the localStorage table in the Application panel to verify correct JSON structure and field linkages.
+Functional & Edge-Case Testing: Resolving edge cases such as duplicate account registration prevention, past-date selection guards on appointment forms, and dynamic key updates during patient profile editing.
+Final Cutover: Validating that all features execute smoothly in a single browser environment, completing the system deliverable.
+Context DIagramData Flow DiagramDFD ExplosionsLevel1Level 2Level 3Level 4
+Level 5UML USE CASEERDData Dictionary
+Data Field Name
+Data Type
+Length
+Value
+Description
+id_user
+Int
+11
+Not Null
+(PK) Unique identifier for each registered user
+fullname
+Varchar
+20
+Not Null
+Full name entered during registration / profile edit
+password
+Varchar
+10
+Not Null
+Account password for user login authentication
+role
+Varchar
+20
+Not Null
+Access level identifier (patient or admin)
+birthdate
+Date
+-
+Null
+Patient birthdate selected from the date picker
+age
+Int
+3
+Null
+Automatically calculated age based on birthdate
+gender
+Varchar
+10
+Null
+Gender selected in registration or profile update
+address
+Varchar
+20
+Null
+Complete physical residential address
+Table 1: User Account Table
+Data Field Name
+Data Type
+Length
+Value
+Description
+id_appointment
+Int
+11
+Not Null
+(PK) Unique identifier for each appointment record
+id_user
+Int
+11
+Not Null
+(FK) Links the appointment to the specific patient account
+appointment_date
+Date
+-
+Not Null
+Preferred consultation date selected by patient
+appointment_time
+Varchar
+20
+Not Null
+Preferred consultation time slot selected by patient
+status
+Varchar
+20
+Not Null
+Booking state (Pending, Accepted, Declined, Done)
+decline_reason
+Varchar
+255
+Null
+Reason input entered by admin when declining a booking
+Table 2: Appointment Table
+Data Field Name
+Data Type
+Length
+Value
+Description
+Id_chart
+Int
+11
+Not Null
+(PK) Unique identifier for each medical chart entry
+id_user
+Int
+11
+Not Null
+(FK) Links the medical record to the specific patient account
+timestamp
+(LongDate/ShortDate) Varchar
+50
+Not Null
+Exact date and time the medical record was created
+notes
+Text
+-
+Null
+Clinical notes and diagnosis logged by admin
+prescription
+Text
+-
+Null
+Prescribed medications and dosage instructions
+file_date
+LongText
+-
+Null
+Base64 string of the attached lab/medical document
+file_name
+Varchar
+20
+Null
+Original filename of the attached document
+Table 3:  Medical Chart Table 
+Data Field Name
+Data Type
+Length
+Value
+Description
+id_announcement
+Int
+11
+Not Null
+(PK) Unique identifier for each announcement entry
+date_posted
+Date
+-
+Not Null
+Date when the clinic announcement was published
+announcement_text
+Text
+-
+Not Null
+Body content of the bulletin posted on patient dashboard
+Table 4: Announcement Table
+Data Field Name
+Data Type
+Length
+Value
+Description
+id_tracker
+Int
+11
+Not Null
+(PK) Unique identifier for user tracking log
+id_user
+Int
+11
+Not Null
+(FK) Links badge tracking directly to the specific patient
+last_seen_announcements
+Int
+11
+Null
+Count of announcements viewed to control unread badge
+last_seen_appointments
+Int
+11
+Null
+Count of appointments viewed to control unread badge
+last_seen_records
+Int
+11
+Null
+Count of medical records viewed to control unread badge
+Table 5: Notification Tracker Table 
+Data Field Name
+Data Type
+Length
+Value
+Description
+id_tracker
+Int
+11
+Not Null
+(PK) Unique identifier for user tracking log
+id_user
+Int
+11
+Not Null
+(FK) Links badge tracking directly to the specific patient
+last_seen_announcements
+Int
+11
+Null
+Count of announcements viewed to control unread badge
+last_seen_appointments
+Int
+11
+Null
+Count of appointments viewed to control unread badge
+last_seen_records
+Int
+11
+Null
+Count of medical records viewed to control unread badge
+WBS WITH REQUIREMENTS AND OUTPUT DELIVERABLESApplied Methodology: Waterfall Software Development Life Cycle (SDLC) Model1.0 System Planning & Requirements Analysis
+
+1.1 Requirements Gathering: Conduct consultations with healthcare providers and patients to establish
+
+ core system requirements.
+
+1.2 Scope Definition: Define functional requirements for patient accounts, medical record management, and appointment booking.
+
+1.3 System Specification: Document hardware specifications (computers, mobile devices) and software requirements (web browsers, database engines).
+
+1.4 Security & Privacy Planning: Establish data security and privacy protocols to protect sensitive patient information.
+
+2.0 System & Database Design
+
+2.1 Architecture Design: Model the overall web system architecture and server-database connections.
+
+2.2 Database Modeling: Design relational schema for centralized patient medical histories, user accounts, and appointment schedules.
+
+2.3 User Interface (UI/UX) Design:
+
+2.3.1 Create mockups for patient registration, login, and medical history portal.
+
+2.3.2 Design healthcare provider dashboard for inputting, updating, searching, and retrieving patient records.
+
+2.3.3 Design online appointment booking and notification interfaces.
+
+3.0 Software Development
+
+3.1 Authentication & Account Module: Implement secure patient registration, login, and authentication mechanisms.
+
+3.2 Medical Record Management Module:
+
+3.2.1 Build search and fast retrieval engines for healthcare providers.
+
+3.2.2 Create record input and update forms for clinical staff.
+
+3.2.3 Develop secure patient view for personal medical records.
+
+3.3 Appointment Scheduling Module:
+
+3.3.1 Implement online consultation booking system based on provider availability schedules.
+
+3.3.2 Develop appointment notification system for patients.
+
+3.3.3 Build consultation tracking and monitoring views for healthcare providers.
+
+3.4 Security Subsystem: Program access controls and encryption features to maintain patient privacy.
+
+4.0 System Testing & Quality Assurance
+
+4.1 Integration Testing: Test the integration between medical record databases, appointment scheduling, and notifications.
+
+4.2 Security Testing: Perform vulnerability assessments to verify data protection measures.
+
+4.3 User Acceptance Testing (UAT): Validate system operations with target healthcare providers and sample patients to ensure fast retrieval and usability.
+
+5.0 Deployment & Operational Readiness
+
+5.1 Infrastructure Deployment: Deploy the system to the server environment and configure database storage.
+
+5.2 Client Setup: Verify browser accessibility across client computers and mobile devices.
+
+5.3 System Handover: Conduct training for healthcare personnel on managing digital records and monitoring appointments.
+Time Table
+TIME TABLE
+
+
+
+
+
+
+
+
+
+
+
+
+ID
+Task Activity
+PRED
+OT
+MT
+PT
+ET
+ES
+EF
+LS
+LF
+Slack
+Critical?
+1
+Requirements Gathering
+—---
+4
+7
+10
+7
+1
+
+7
+1
+7
+0
+YES
+2
+System Architecture Planning
+1
+4
+6
+8
+6
+8
+13
+8
+13
+0
+YES
+3
+Non Functional
+1
+3
+5
+7
+5
+8
+12
+9
+13
+1
+NO
+4
+Requirements Documentation
+2, 3
+3
+5
+7
+5
+14
+18
+14
+18
+0
+YES
+5
+System Architecture Design
+4
+5
+8
+11
+8
+19
+26
+20
+27
+1
+NO
+6
+ User Interface Design
+
+4
+6
+9
+12
+9
+19
+27
+25
+33
+6
+NO
+7
+ Database Design
+
+4
+6
+9
+12
+9
+19
+27
+19
+27
+0
+YES
+8
+ System Modeling
+5, 7
+4
+6
+8
+6
+28
+33
+28
+33
+0
+YES
+9
+User Authentication Module
+6, 7, 8
+8
+12
+16
+12
+34
+45
+34
+45
+0
+YES
+10
+Patient Management Module
+
+9
+8
+11
+14
+11
+46
+56
+46
+56
+0
+YES
+11
+Medical Record Management Module
+10
+12
+15
+18
+15
+57
+71
+57
+71
+0
+YES
+12
+Appointment Management Module
+
+10
+10
+13
+16
+13
+57
+69
+62
+74
+5
+NO
+13
+Prescription and Diagnosis Module
+11
+8
+11
+14
+11
+72
+82
+72
+82
+0
+YES
+14
+Notification Module
+11, 12
+6
+8
+10
+8
+72
+79
+75
+82
+3
+NO
+15
+Functional Testing
+9, 10, 11, 12, 13, 14
+8
+10
+12
+10
+83
+92
+83
+92
+0
+YES
+16
+Performance Testing
+15
+4
+6
+8
+6
+93
+98
+93
+98
+0
+YES
+17
+Security Testing
+15
+4
+6
+8
+6
+93
+98
+93
+98
+0
+YES
+18
+System Installation
+16, 17
+3
+4
+5
+4
+99
+102
+99
+102
+0
+YES
+19
+User Account Setup
+18
+2
+3
+4
+3
+103
+105
+103
+105
+0
+YES
+20
+System Deployment
+19
+2
+3
+4
+3
+108
+108
+106
+108
+0
+YES
+PERT/CPM
+108 DaysGANTT ChartSCREEN LAYOUT(Discuss the purpose and function of each screen layout) Document Format:
+Paper Size: A4
+Margin: 1 pt all margin
+Font Size & Style: 11 Arial
+Spacing: 1.5 
+
+
+
+References:Boonstra, A., et al. (2010). Barriers to the acceptance of electronic medical records by physicians. BMC Health Services Research, 10(231). https://doi.org/10.1186/1472-6963-10-231
+Campanella, P., et al. (2016). The impact of electronic health records on healthcare quality: A systematic review and meta-analysis. European Journal of Public Health, 26(1), 60–64. https://doi.org/10.1093/eurpub/ckv122
+Dela Cruz, J. M., et al. (2022). Development of a medical record management system for local healthcare facilities. International Journal of Information Systems and Technology, 6(2), 45–52.
+Garcia, M. T., et al. (2020). Implementation of information systems in Philippine healthcare institutions. Philippine Journal of Information Technology, 13(1), 25–33.
+Kruse, C. S., et al. (2018). The use of electronic health records to support population health: A systematic review of the literature. Journal of Medical Systems, 42(11), 214. https://doi.org/10.1007/s10916-018-1075-6
+Menachemi, N., et al. (2011). Benefits and drawbacks of electronic health record systems. Risk Management and Healthcare Policy, 4, 47–55. https://doi.org/10.2147/RMHP.S12985
+Reyes, P. A., et al. (2023). Appointment scheduling system for improving healthcare service efficiency. Asian Journal of Health Informatics, 8(1), 15–22.
+Santos, R. L., et al. (2021). Patient information systems and healthcare accessibility in the Philippines. Philippine Journal of Health Informatics, 5(2), 30–38.
+Zhao, P., et al. (2017). Web-based medical appointment systems: A systematic review. Journal of Medical Internet Research, 19(4), e134. https://doi.org/10.2196/jmir.6747

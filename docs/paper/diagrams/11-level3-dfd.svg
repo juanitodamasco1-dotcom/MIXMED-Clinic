@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.3in" height="6.94444in" viewBox="0 0 453.6 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="88.46" y="14.38" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172b42">Level 3 DFD: submit appointment request (2.2)</text>
+<rect x="8" y="40" width="130" height="54" rx="0" fill="white" stroke="#172b42" stroke-width="0.8"/>
+<text x="28.16" y="69.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">2.1 Validate request</text>
+<rect x="170" y="40" width="160" height="54" rx="10" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="210.09" y="63.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">2.2.1 Lock patient</text>
+<text x="206.18" y="75.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">and confirm identity</text>
+<polyline points="138,58 170,58" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="170.00,58.00 165.00,60.25 165.00,55.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="137.00" y="83.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">valid input</text>
+<polyline points="450,40 340,40 340,70 450,70" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="345.00" y="57.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D1 users</text>
+<polyline points="340,55 330,55" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="330.00,55.00 335.00,52.75 335.00,57.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="330.00" y="85.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">patient identity</text>
+<rect x="170" y="152" width="160" height="58" rx="10" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="204.43" y="177.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">2.2.2 Check existing</text>
+<text x="215.95" y="189.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">active requests</text>
+<polyline points="250,94 250,152" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="250.00,152.00 247.75,147.00 252.25,147.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="255.00" y="124.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">locked patient / input</text>
+<polyline points="450,155 340,155 340,185 450,185" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="345.00" y="172.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D3 appointments</text>
+<polyline points="340,170 330,170" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="330.00,170.00 335.00,167.75 335.00,172.25" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="340.00" y="198.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">matching requests</text>
+<rect x="170" y="269" width="160" height="58" rx="10" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="203.10" y="294.00" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">2.2.3 Create pending</text>
+<text x="222.33" y="306.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">appointment</text>
+<polyline points="250,210 250,269" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="250.00,269.00 247.75,264.00 252.25,264.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="255.00" y="239.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">no active duplicate</text>
+<polyline points="330,298 380,298 380,185" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="380.00,185.00 382.25,190.00 377.75,190.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="335.00" y="256.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">pending booking</text>
+<rect x="170" y="385" width="160" height="55" rx="10" fill="#edf3f8" stroke="#172b42" stroke-width="0.8"/>
+<text x="208.86" y="408.50" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">2.2.4 Record audit</text>
+<text x="223.87" y="420.80" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">and commit</text>
+<polyline points="250,327 250,385" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="250.00,385.00 247.75,380.00 252.25,380.00" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="255.00" y="356.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">booking metadata</text>
+<polyline points="450,392 340,392 340,422 450,422" fill="none" stroke="#235c91" stroke-width="0.8"/>
+<text x="345.00" y="409.15" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">D7 audit_logs</text>
+<polyline points="330,407 340,407" fill="none" stroke="#172b42" stroke-width="0.8"/>
+<polygon points="340.00,407.00 335.00,409.25 335.00,404.75" fill="#172b42" stroke="#172b42" stroke-width="0.8"/>
+<text x="339.00" y="435.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">action metadata</text>
+<text x="7.00" y="474.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">Duplicate requests are rejected. The booking and audit write commit together;</text>
+<text x="7.00" y="489.30" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#172b42">a failure rolls back both. D1, D3 and D7 are the same stores as in Level 2.</text>
+</svg>

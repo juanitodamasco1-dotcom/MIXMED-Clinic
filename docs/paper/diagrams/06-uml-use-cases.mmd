@@ -1,0 +1,15 @@
+flowchart LR
+  U["<<actor>> Portal user"] --- LOGIN([Sign in / change own password])
+  P["<<actor>> Patient"] -->|generalizes to| U
+  S["<<actor>> Clinic staff"] -->|generalizes to| U
+  M["<<actor>> Manager"] -->|generalizes to| S
+  P --- PROFILE([Register / manage own profile])
+  P --- APPT([Book / cancel own Pending visit])
+  P --- RECORD([View own records / download / print])
+  P --- NOTICE([Read notices / unread updates])
+  P --- RESET([Redeem recovery code])
+  S --- TRIAGE([Manage appointment status / reasons])
+  S --- CHART([Create / search / delete charts and files])
+  S --- BULLETIN([Publish / pin / remove notices])
+  M --- STAFF([Provision staff accounts])
+  M --- ISSUE([Issue patient recovery code])

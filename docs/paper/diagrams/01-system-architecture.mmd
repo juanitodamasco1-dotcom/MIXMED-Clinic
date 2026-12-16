@@ -1,0 +1,10 @@
+flowchart TB
+  P[Patient browser] <-->|HTTPS same-origin API| PP[Patient portal / Next.js API]
+  S[Staff or manager browser] <-->|HTTPS same-origin API| AP[Staff console / Next.js API]
+  subgraph V[Planned Vercel deployment: two projects]
+    PP
+    AP
+  end
+  PP <-->|TLS PostgreSQL / transaction pooler| DB[(Supabase PostgreSQL / private clinic schema)]
+  AP <-->|TLS PostgreSQL / transaction pooler| DB
+  OPS[Operational migration and provisioning scripts] -.-> DB

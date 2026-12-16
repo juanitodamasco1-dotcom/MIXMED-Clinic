@@ -23,12 +23,18 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files
+.env*
+**/.env*
 .env
 .env.local
 **/.env
 **/.env.local
 !.env.example
 !**/.env.example
+
+# Vercel local state and pulled environment files
+.vercel/
+**/.vercel/
 
 # typescript
 *.tsbuildinfo
@@ -38,3 +44,15 @@ next-env.d.ts
 
 # phide internal state
 .phide/
+
+# Local task progress
+.runtime/
+
+# Encrypted database backups
+backups/
+**/backups/
+*.enc
+
+# Python build caches
+__pycache__/
+*.py[cod]

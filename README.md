@@ -1,86 +1,61 @@
-<div align="center">
+# MixMed Clinic
 
-# MixMed Clinic — Dual Healthcare Portals
+Two independent Next.js portals share a private PostgreSQL database in the selected Supabase project (`ijzajozmxncqukwglzlw`). The public project URL is `https://ijzajozmxncqukwglzlw.supabase.co`; server-side PostgreSQL connection strings must be configured separately.
 
-**Two standalone Next.js 16 + TypeScript web applications sharing a normalized MySQL / MariaDB database, built for PHIDE.**
+| Application | Directory | Development address |
+| --- | --- | --- |
+| Patient portal | `patient-portal` | `http://localhost:3000` |
+| Staff console | `admin-console` | `http://localhost:3001` |
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![MySQL / MariaDB](https://img.shields.io/badge/MySQL_%2F_MariaDB-10.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mariadb.org/)
+Patients can register, manage their profile, request/cancel appointments, view medical history and prescriptions, print summaries, download attachments, read announcements and track unread updates. Clinic staff can manage appointments, chart visits with vitals and attachments, search patients and records, and publish announcements. Authorized account managers can provision staff and issue patient recovery codes.
 
-</div>
+## Setup
 
----
+Use Node.js 24.x. Both applications now use PostgreSQL through `pg`; the old MySQL schema is retained only as a migration reference. Neither application starts a database service, creates tables during requests or seeds default accounts.
 
-## Architecture Overview
+1. Copy each portal's `.env.example` to its own `.env.local`. Configure `DATABASE_URL` with a Supabase transaction-pooler connection for the shared project, an exact `APP_ORIGIN` for each portal and a shared random `RATE_LIMIT_SECRET`. Database TLS certificate verification remains enabled. Never put database credentials in `NEXT_PUBLIC_*` variables.
+2. Run `npm ci` in each portal directory.
+3. For existing MySQL records, export an encrypted snapshot with the isolated tool in `database/legacy-mysql`, then import it into an empty private `clinic` schema using `npm run db:restore`. **Do not run `db:migrate` first when importing: restore creates the schema.** Record the original MySQL timestamp timezone and set `LEGACY_SOURCE_TIMEZONE` during import. No source records are changed.
+4. Set a direct/session connection as `DATABASE_MIGRATION_URL` in the operational environment. From either portal, run `npm run db:migrate` once for the shared database. For a fresh installation without imported records, this command creates the schema. It disables known seeded demo passwords, preserves records and revokes old sessions on the first security migration.
+5. Set `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` securely, then run `npm run admin:create`. This creates an authorized clinic manager, or resets the existing named administrator's password and grants staff-management permission. Remove these bootstrap variables afterwards. There is no default login.
+6. Create a limited database login and grant it the schema's `mixmed_runtime` role; use that login in both runtime `DATABASE_URL` values. Keep the schema-owner connection out of the deployed web environment. Run `npm run dev` in each portal directory.
 
-MixMed Clinic separates **patient-facing services** and **clinic staff operations** into two independent Next.js applications that communicate exclusively through a shared **MySQL / MariaDB** database (`mixmed_clinic`).
+Follow the [deployment and migration guide](docs/DEPLOYMENT.md) for the exact sequence, environment variables, data validation and restore testing. Adding the configuration files does not by itself connect to Supabase, migrate existing data or deploy either portal.
 
-```text
-MIXMED CLINIC/
-├── patient-portal/          # Next.js 16 App (Port 3000) — Patient Portal
-├── admin-console/           # Next.js 16 App (Port 3001) — Staff & Admin Console
-└── database/
-    └── mixmed_clinic.sql    # Normalized MySQL / MariaDB schema (5 tables)
-```
+## Security and recovery
 
-| System | Directory | Dev URL | Default Credentials |
-|---|---|---|---|
-| **Patient Portal** | [`patient-portal/`](./patient-portal) | `http://localhost:3000` | `Demo Patient` / `demo123` |
-| **Staff & Admin Console** | [`admin-console/`](./admin-console) | `http://localhost:3001` | `Admin` / `admin123` |
-| **Database Schema** | [`database/mixmed_clinic.sql`](./database/mixmed_clinic.sql) | `127.0.0.1` (`3306` / `3307`) | `root` (no password) |
+- Passwords use salted scrypt hashes. New or changed passwords require 12–128 characters. Imported non-default hashes remain usable.
+- Session cookies are HTTP-only, same-site and Secure in production. Only SHA-256 token digests are persisted. Changing/recovering a password revokes previous sessions.
+- Authentication and recovery use database-backed rate limits. API writes require the current portal's origin and bounded JSON input. API responses are private and uncached.
+- Ordinary clinic staff cannot create staff accounts or issue recovery codes. `can_manage_staff` is an explicit permission, separate from a job title.
+- A manager verifies the patient's identity outside the application, then opens **Staff Access & Security → Patient Account Recovery**, enters the patient's ID and reauthenticates. The patient enters the resulting single-use code and a new password in **Account Recovery**. Codes expire in 15 minutes. Name and birthdate alone cannot reset an account.
+- Metadata-only audit events exclude clinical content, passwords and raw reset/session tokens.
+- New attachments support PDF, PNG, JPEG, WebP and plain text up to 500 KB. Existing other file types remain downloadable as forced binary attachments.
+- Data lives in the private `clinic` schema. Keep it out of Supabase's exposed Data API schemas. Schema privileges and row policies authorize the server database role; the existing server APIs enforce patient and staff access. Browser Supabase API keys and Supabase Auth are not used for portal login.
 
----
+The PostgreSQL schema is in `database/postgres/schema.sql`, with operational copies in each portal's `scripts` directory. Existing chart editing and doctor availability scheduling are separate features not added by this security update.
 
-## Key Features
+## Verification
 
-### Patient Portal (`:3000`)
-- **Authentication & Recovery**: Patient registration with automatic age calculation, salted `scrypt` password hashing, and 2-step birthdate-verified password reset.
-- **Appointments**: Book appointments by department, date, and quick time slots; cancel pending requests; view live status updates (`Pending`, `Accepted`, `Declined` with reason, `Done`).
-- **Medical Records & Rx**: View clinical findings, vitals (`BP`, `Temp`, `Weight`), prescriptions, printable Rx summaries, and download lab/record attachments.
-- **Clinic Bulletin & Badges**: Searchable, categorized announcements with pinned notices and timestamp-based unread notification badges.
-- **Health Profile**: Manage contact info, blood type, known allergies, and account password.
-
-### Staff & Admin Console (`:3001`)
-- **Live KPI Strip**: Real-time counts for pending queue, today's confirmed visits, registered patients, medical charts, and announcements.
-- **Appointment Triage**: Accept, decline (with custom reason shown to the patient), mark done, or jump straight into charting a visit.
-- **Electronic Medical Charting**: Log diagnoses, vitals, clinical notes, prescriptions, and upload attachments (up to 500 KB), optionally marking the linked appointment `Done`.
-- **Bulletin Management**: Publish categorized announcements, pin/unpin urgent notices, and remove outdated posts.
-- **Patient Registry & Staff Access**: Searchable patient directory with history shortcuts, plus staff account provisioning.
-
----
-
-## Database Schema (`mixmed_clinic`)
-
-Defined in [`database/mixmed_clinic.sql`](./database/mixmed_clinic.sql) with foreign-key constraints compatible with **PHIDE's ERD Viewer**, **SQL Console**, and **phpMyAdmin**:
-
-- `users` — Patient & staff accounts, demographics, health info, and `last_seen_*` badge timestamps.
-- `announcements` — Clinic bulletin posts with categories and pinning.
-- `appointments` — Patient visit requests, departments, status, and staff handler references.
-- `medical_records` — Clinical findings, vitals, prescriptions, and file attachments.
-- `sessions` — Portal-isolated (`patient` / `admin`) HTTP-only session tokens.
-
----
-
-## Quick Start
-
-### 1. Prerequisites
-- **Node.js 20+** and **npm**
-- **PHIDE** (or local **MySQL / MariaDB** running on port `3306` or `3307`)
-
-> Both apps automatically detect PHIDE's active MySQL/MariaDB port (`PHIDE_MYSQL_PORT`, `%LOCALAPPDATA%\phide\mysql_port.txt`, `3306`, or `3307`), create the `mixmed_clinic` database if missing, and seed demo accounts on first launch.
-
-### 2. Install & Run Both Apps
+From either portal directory:
 
 ```powershell
-# Terminal 1 — Patient Portal (Port 3000)
-cd patient-portal
-npm install
-npm run dev
-
-# Terminal 2 — Staff & Admin Console (Port 3001)
-cd admin-console
-npm install
-npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
+
+The regression suite covers authentication, authorization, sessions, recovery, validation, transaction rollback, headers, origin checks, database configuration, backup encryption and guarded imports. Mocks verify query behavior; live database and browser acceptance checks remain necessary before using a deployment with patient data.
+
+## Vercel
+
+Create two projects from this repository with Root Directories `patient-portal` and `admin-console`. Both connect to the same Supabase PostgreSQL project using server-only `DATABASE_URL` values. Set public cross-portal links to the deployed HTTPS domains.
+
+Use the [deployment guide](docs/DEPLOYMENT.md) to configure production and preview environments, import records safely, create a manager and perform backup/restore drills.
+
+## Appointment schedule suggestions
+
+Staff can accept the original request or suggest an alternative date and time. A suggestion remains pending until the patient approves it. Approval confirms the suggested schedule; declining the suggestion clears it and leaves the request pending for another staff suggestion. Existing declined appointment history is preserved.
+
+After updating either portal, run `npm run db:migrate` from a portal directory before starting the updated apps. This adds the nullable `suggested_date` and `suggested_time` columns without changing existing appointments.

@@ -18,7 +18,6 @@ import {
   CheckCircle2,
   ClipboardPlus,
   Clock,
-  Database,
   Download,
   FileText,
   KeyRound,
@@ -32,7 +31,6 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Trash2,
   UserPlus,
@@ -106,13 +104,7 @@ export default function AdminConsoleApp() {
 
   const [booting, setBooting] = useState(true);
   const [data, setData] = useState<AdminOverviewPayload | null>(null);
-  const [dbStatus, setDbStatus] = useState<{
-    host: string;
-    port: number;
-    database: string;
-  } | null>(null);
-
-  const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
+const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
   const [busy, setBusy] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -124,12 +116,16 @@ export default function AdminConsoleApp() {
   // Login form
   const [staffName, setStaffName] = useState("");
   const [staffPassword, setStaffPassword] = useState("");
+  const [resetPatientId, setResetPatientId] = useState("");
+  const [resetManagerPassword, setResetManagerPassword] = useState("");
+  const [issuedResetCode, setIssuedResetCode] = useState("");
 
-  // Appointments filters & Decline modal
+  // Appointments filters & schedule suggestion modal
   const [apptStatusFilter, setApptStatusFilter] = useState<string>("All");
   const [apptQuery, setApptQuery] = useState("");
-  const [decliningAppt, setDecliningAppt] = useState<AppointmentItem | null>(null);
-  const [declineReasonInput, setDeclineReasonInput] = useState("");
+  const [suggestingAppt, setSuggestingAppt] = useState<AppointmentItem | null>(null);
+  const [suggestedDate, setSuggestedDate] = useState("");
+  const [suggestedTime, setSuggestedTime] = useState("");
 
   // Announcement composer
   const [annTitle, setAnnTitle] = useState("");
@@ -178,9 +174,6 @@ export default function AdminConsoleApp() {
 
   const applyOverviewResponse = useCallback(
     (ok: boolean, json: Record<string, unknown>) => {
-      if (json?.dbInfo) {
-        setDbStatus(json.dbInfo as { host: string; port: number; database: string });
-      }
       if (ok && json?.authenticated) {
         const payload = json as unknown as AdminOverviewPayload;
         setData(payload);
@@ -192,6 +185,7 @@ export default function AdminConsoleApp() {
         });
       } else {
         setData(null);
+    setIssuedResetCode("");
       }
     },
     []
@@ -282,24 +276,24 @@ export default function AdminConsoleApp() {
   async function updateAppointmentStatus(
     apptId: number,
     status: AppointmentStatus,
-    declineReason?: string
+    schedule?: { suggestedDate: string; suggestedTime: string }
   ) {
     setBusy(true);
     try {
       const res = await fetch(`/api/appointments/${apptId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status, declineReason }),
+        body: JSON.stringify({ status, ...(schedule ? { action: "suggest", ...schedule } : {}) }),
       });
       const json = await res.json();
       if (!res.ok) {
         notify("error", json?.error || "Failed to update appointment.");
         return;
       }
-      setDecliningAppt(null);
-      setDeclineReasonInput("");
+      setSuggestingAppt(null);
+      setSuggestedDate(""); setSuggestedTime("");
       await loadOverview();
-      notify("success", `Appointment #${apptId} marked as ${status}.`);
+      notify("success", schedule ? "Suggested schedule sent for patient approval." : `Appointment #${apptId} marked as ${status}.`);
     } finally {
       setBusy(false);
     }
@@ -452,6 +446,17 @@ export default function AdminConsoleApp() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function handleIssueRecovery(e: FormEvent) {
+    e.preventDefault(); setBusy(true); setIssuedResetCode("");
+    try {
+      const res = await fetch("/api/recovery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ patientId: Number(resetPatientId), currentPassword: resetManagerPassword }) });
+      const json = await res.json();
+      if (!res.ok) { notify("error", json?.error || "Unable to issue code."); return; }
+      setIssuedResetCode(json.token); notify("success", "Recovery code issued. Verify the patient before sharing it.");
+    } catch { notify("error", "Unable to connect. Please try again."); }
+    finally { setResetManagerPassword(""); setBusy(false); }
   }
 
   async function handleAddStaff(e: FormEvent) {
@@ -617,14 +622,7 @@ export default function AdminConsoleApp() {
               <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
               Staff &amp; Admin System · Port 3001
             </span>
-            {(data?.dbInfo || dbStatus) && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] text-slate-300 border border-white/10">
-                <Database className="h-3 w-3 text-sky-400" />
-                PHIDE MySQL {(data?.dbInfo || dbStatus)?.host}:
-                {(data?.dbInfo || dbStatus)?.port} ·{" "}
-                {(data?.dbInfo || dbStatus)?.database}
-              </span>
-            )}
+
           </div>
           <a
             href={patientPortalUrl}
@@ -721,23 +719,6 @@ export default function AdminConsoleApp() {
                   {busy ? "Authenticating…" : "Sign In as Clinic Staff"}
                 </button>
 
-                <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-slate-600">
-                    <span className="font-bold text-slate-800">Default Staff:</span> Admin /{" "}
-                    <code className="font-mono">admin123</code>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStaffName("Admin");
-                      setStaffPassword("admin123");
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
-                  >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Fill Staff Credentials
-                  </button>
-                </div>
               </form>
             </div>
           </div>
@@ -902,7 +883,7 @@ export default function AdminConsoleApp() {
                     Appointment Requests &amp; Triage
                   </h2>
                   <p className="text-sm text-slate-500 mt-0.5">
-                    Accept, decline with a reason, complete consultations, or jump directly
+                    Accept, suggest a schedule for patient approval, complete consultations, or jump directly
                     to charting.
                   </p>
                 </div>
@@ -990,6 +971,7 @@ export default function AdminConsoleApp() {
                         </p>
                       )}
 
+                      {appt.suggestedDate && <p className="text-sm text-sky-700">Suggested: {appt.suggestedDate} at {appt.suggestedTime} · Awaiting patient approval</p>}
                       {appt.status === "Declined" && appt.declineReason && (
                         <div className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-800 mt-1">
                           <strong>Decline Reason:</strong> {appt.declineReason}
@@ -1000,7 +982,7 @@ export default function AdminConsoleApp() {
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
-                        disabled={busy || appt.status === "Accepted"}
+                        disabled={busy || appt.status !== "Pending" || !!appt.suggestedDate}
                         onClick={() => updateAppointmentStatus(appt.id, "Accepted")}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 text-white px-3.5 py-2 text-xs font-bold transition cursor-pointer"
                       >
@@ -1010,20 +992,20 @@ export default function AdminConsoleApp() {
 
                       <button
                         type="button"
-                        disabled={busy}
+                        disabled={busy || appt.status !== "Pending"}
                         onClick={() => {
-                          setDecliningAppt(appt);
-                          setDeclineReasonInput(appt.declineReason || "");
+                          setSuggestingAppt(appt);
+                          setSuggestedDate(appt.suggestedDate || appt.appointmentDate); setSuggestedTime((appt.suggestedTime || appt.appointmentTime).slice(0, 5));
                         }}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-45 text-white px-3.5 py-2 text-xs font-bold transition cursor-pointer"
                       >
                         <X className="h-3.5 w-3.5" />
-                        Decline
+                        Suggest Schedule
                       </button>
 
                       <button
                         type="button"
-                        disabled={busy || appt.status === "Done"}
+                        disabled={busy || appt.status !== "Accepted"}
                         onClick={() => updateAppointmentStatus(appt.id, "Done")}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-45 text-white px-3.5 py-2 text-xs font-bold transition cursor-pointer"
                       >
@@ -1213,11 +1195,12 @@ export default function AdminConsoleApp() {
 
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Attachment (Optional · Max 500 KB)
+                        Attachment (PDF, PNG, JPEG, WebP or text · Max 500 KB)
                       </label>
                       <input
                         ref={fileInputRef}
                         type="file"
+                        accept="application/pdf,image/png,image/jpeg,image/webp,text/plain"
                         onChange={handleFileChange}
                         className="w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-slate-800"
                       />
@@ -1662,6 +1645,7 @@ export default function AdminConsoleApp() {
           {/* =============================================================== */}
           {activeTab === "staff" && (
             <div className="grid lg:grid-cols-12 gap-6">
+              {data.staff.canManageStaff && (
               <section className="lg:col-span-6 rounded-3xl bg-white/95 p-6 sm:p-8 shadow-xl border border-white/20">
                 <div className="flex items-center gap-2.5 mb-5">
                   <div className="h-10 w-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
@@ -1710,10 +1694,11 @@ export default function AdminConsoleApp() {
                     <input
                       type="password"
                       required
-                      minLength={4}
+                      minLength={12}
+                      maxLength={128}
                       value={newStaffPassword}
                       onChange={(e) => setNewStaffPassword(e.target.value)}
-                      placeholder="Minimum 4 characters"
+                      placeholder="Minimum 12 characters"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -1726,6 +1711,8 @@ export default function AdminConsoleApp() {
                   </button>
                 </form>
               </section>
+              )}
+
 
               <section className="lg:col-span-6 rounded-3xl bg-white/95 p-6 sm:p-8 shadow-xl border border-white/20 h-fit">
                 <div className="flex items-center gap-2.5 mb-5">
@@ -1762,10 +1749,11 @@ export default function AdminConsoleApp() {
                     <input
                       type="password"
                       required
-                      minLength={4}
+                      minLength={12}
+                      maxLength={128}
                       value={nextPass}
                       onChange={(e) => setNextPass(e.target.value)}
-                      placeholder="Minimum 4 characters"
+                      placeholder="Minimum 12 characters"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -1778,26 +1766,39 @@ export default function AdminConsoleApp() {
                   </button>
                 </form>
               </section>
+
+              {data.staff.canManageStaff && (
+                <section className="lg:col-span-12 rounded-3xl bg-white/95 p-6 shadow-xl space-y-3">
+                  <h2 className="text-lg font-extrabold">Patient Account Recovery</h2>
+                  <p className="text-sm text-slate-500">Verify the patient&apos;s identity through clinic procedures before issuing a code. Find their ID in the patient directory.</p>
+                  <form onSubmit={handleIssueRecovery} className="flex flex-wrap gap-3 items-end">
+                    <label className="text-sm font-bold">Patient ID<input type="number" min="1" required value={resetPatientId} onChange={(e) => { setResetPatientId(e.target.value); setIssuedResetCode(""); }} className="block rounded-xl border border-slate-200 p-3" /></label>
+                    <label className="text-sm font-bold">Your current password<input type="password" required autoComplete="current-password" maxLength={128} value={resetManagerPassword} onChange={(e) => setResetManagerPassword(e.target.value)} className="block rounded-xl border border-slate-200 p-3" /></label>
+                    <button disabled={busy} className="rounded-xl bg-slate-900 text-white font-bold p-3 disabled:opacity-60">Issue Recovery Code</button>
+                  </form>
+                  {issuedResetCode && <div className="rounded-xl bg-amber-50 p-4 space-y-2"><p className="text-sm">Single-use code, valid for 15 minutes. Share directly with the verified patient.</p><code className="block break-all select-all">{issuedResetCode}</code><button className="text-sm underline" onClick={() => setIssuedResetCode("")}>Hide code</button></div>}
+                </section>
+              )}
             </div>
           )}
 
-          {/* Decline Appointment Modal */}
-          {decliningAppt && (
+          {/* Suggest Appointment Modal */}
+          {suggestingAppt && (
             <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">
-                      Decline Appointment Request
+                      Suggest Appointment Schedule
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      {decliningAppt.patientName} · {decliningAppt.appointmentDate} at{" "}
-                      {formatTime12h(decliningAppt.appointmentTime)}
+                      {suggestingAppt.patientName} · {suggestingAppt.appointmentDate} at{" "}
+                      {formatTime12h(suggestingAppt.appointmentTime)}
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => setDecliningAppt(null)}
+                    onClick={() => setSuggestingAppt(null)}
                     className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                   >
                     <X className="h-5 w-5" />
@@ -1806,21 +1807,16 @@ export default function AdminConsoleApp() {
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Reason for Declining (Shown to Patient)
+                    Suggested date and time (patient approval required)
                   </label>
-                  <textarea
-                    rows={3}
-                    value={declineReasonInput}
-                    onChange={(e) => setDeclineReasonInput(e.target.value)}
-                    placeholder="e.g. Physician unavailable at 9:00 AM — please rebook for afternoon slots."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-rose-500 focus:bg-white focus:outline-none resize-none"
-                  />
+                  <input aria-label="Suggested date" type="date" value={suggestedDate} onChange={e => setSuggestedDate(e.target.value)} className="w-full rounded-xl border p-3" />
+                  <input aria-label="Suggested time" type="time" value={suggestedTime} onChange={e => setSuggestedTime(e.target.value)} className="w-full rounded-xl border p-3 mt-2" />
                 </div>
 
                 <div className="flex justify-end gap-2 pt-2">
                   <button
                     type="button"
-                    onClick={() => setDecliningAppt(null)}
+                    onClick={() => setSuggestingAppt(null)}
                     className="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 text-xs font-bold cursor-pointer"
                   >
                     Cancel
@@ -1830,14 +1826,14 @@ export default function AdminConsoleApp() {
                     disabled={busy}
                     onClick={() =>
                       updateAppointmentStatus(
-                        decliningAppt.id,
-                        "Declined",
-                        declineReasonInput.trim() || "Requested slot unavailable"
+                        suggestingAppt.id,
+                        "Pending",
+                        { suggestedDate, suggestedTime }
                       )
                     }
                     className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 text-xs font-bold cursor-pointer"
                   >
-                    Confirm Decline
+                    Send Suggestion
                   </button>
                 </div>
               </div>
