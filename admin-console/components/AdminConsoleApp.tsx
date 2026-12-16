@@ -229,7 +229,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
     };
   }, [applyOverviewResponse, notify]);
 
-  // Live background sync with MySQL every 5s + on window focus
+  // Live background sync with Supabase every 5s + on window focus
   useEffect(() => {
     if (!data) return;
     const interval = setInterval(() => {
@@ -620,7 +620,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-semibold text-sky-300">
               <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
-              Staff &amp; Admin System · Port 3001
+              Staff &amp; Admin System
             </span>
 
           </div>
@@ -630,7 +630,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 font-medium transition"
           >
-            Open Patient Portal (Port 3000)
+            Open Patient Portal
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>}
         </div>
@@ -667,7 +667,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                 </div>
                 <div className="flex items-center gap-2">
                   <Activity className="h-4 w-4 text-sky-400" />
-                  <span>Real-time sync with Patient Portal (Port 3000)</span>
+                  <span>Real-time sync with Patient Portal</span>
                 </div>
               </div>
             </div>

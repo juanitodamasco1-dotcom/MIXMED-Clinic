@@ -236,7 +236,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
     };
   }, [applyDashboardResponse, notify]);
 
-  // Live background sync with MySQL so Staff actions appear automatically
+  // Live background sync with Supabase so Staff actions appear automatically
   useEffect(() => {
     if (!data) return;
     const interval = setInterval(() => {
@@ -528,7 +528,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-semibold text-teal-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              Patient System · Port 3000
+              Patient System
             </span>
 
           </div>
@@ -538,7 +538,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-teal-300 hover:text-teal-200 font-medium transition"
           >
-            Open Staff Console (Port 3001)
+            Open Staff Console
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>}
         </div>
@@ -585,7 +585,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                     <div className="h-8 w-8 rounded-xl bg-emerald-400/20 flex items-center justify-center text-emerald-300">
                       <ShieldCheck className="h-4 w-4" />
                     </div>
-                    <span>Connected live to PHIDE MySQL relational database</span>
+                    <span>Connected live to Supabase database</span>
                   </div>
                 </div>
               </div>
@@ -891,7 +891,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                   type="button"
                   onClick={handleManualSync}
                   disabled={refreshing}
-                  title="Sync latest updates from MySQL"
+                  title="Sync latest updates from Supabase"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 text-xs font-bold transition cursor-pointer"
                 >
                   <RefreshCw
@@ -1923,7 +1923,7 @@ function ProfileSettingsCard({
         return;
       }
       await onSaved();
-      notify("success", "Profile settings saved to MySQL.");
+      notify("success", "Profile settings saved to Supabase.");
     } finally {
       setBusy(false);
     }
