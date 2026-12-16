@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordInput from "./PasswordInput";
+
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   Activity,
@@ -667,8 +669,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                       Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
@@ -818,8 +819,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                         Account Password *
                       </label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         required
                         minLength={12}
                       maxLength={128}
@@ -849,7 +849,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                     <input required value={recoveryToken} onChange={(e) => setRecoveryToken(e.target.value)} autoComplete="off" minLength={64} maxLength={64} className="w-full rounded-xl border border-slate-200 p-3 font-mono text-sm" />
                   </label>
                   <label className="block text-sm font-bold">New password
-                    <input type="password" required minLength={12} maxLength={128} autoComplete="new-password" value={recoveryNewPassword} onChange={(e) => setRecoveryNewPassword(e.target.value)} placeholder="12–128 characters" className="w-full rounded-xl border border-slate-200 p-3 text-sm" />
+                    <PasswordInput required minLength={12} maxLength={128} autoComplete="new-password" value={recoveryNewPassword} onChange={(e) => setRecoveryNewPassword(e.target.value)} placeholder="12–128 characters" className="w-full rounded-xl border border-slate-200 p-3 text-sm" />
                   </label>
                   <button disabled={busy} className="w-full rounded-xl bg-slate-900 text-white font-bold py-3 disabled:opacity-60">{busy ? "Processing…" : "Reset Password"}</button>
                 </form>
@@ -1732,8 +1732,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       Current Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
@@ -1744,8 +1743,7 @@ const [authView, setAuthView] = useState<AuthView>("login");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       New Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       minLength={12}
                       maxLength={128}

@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordInput from "./PasswordInput";
+
 import {
   useCallback,
   useEffect,
@@ -701,8 +703,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     Password
                   </label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     required
                     value={staffPassword}
                     onChange={(e) => setStaffPassword(e.target.value)}
@@ -1691,8 +1692,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       Temporary Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       minLength={12}
                       maxLength={128}
@@ -1734,8 +1734,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       Current Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       value={currPass}
                       onChange={(e) => setCurrPass(e.target.value)}
@@ -1746,8 +1745,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       New Password
                     </label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       minLength={12}
                       maxLength={128}
@@ -1773,7 +1771,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                   <p className="text-sm text-slate-500">Verify the patient&apos;s identity through clinic procedures before issuing a code. Find their ID in the patient directory.</p>
                   <form onSubmit={handleIssueRecovery} className="flex flex-wrap gap-3 items-end">
                     <label className="text-sm font-bold">Patient ID<input type="number" min="1" required value={resetPatientId} onChange={(e) => { setResetPatientId(e.target.value); setIssuedResetCode(""); }} className="block rounded-xl border border-slate-200 p-3" /></label>
-                    <label className="text-sm font-bold">Your current password<input type="password" required autoComplete="current-password" maxLength={128} value={resetManagerPassword} onChange={(e) => setResetManagerPassword(e.target.value)} className="block rounded-xl border border-slate-200 p-3" /></label>
+                    <label className="text-sm font-bold">Your current password<PasswordInput required autoComplete="current-password" maxLength={128} value={resetManagerPassword} onChange={(e) => setResetManagerPassword(e.target.value)} className="block rounded-xl border border-slate-200 p-3" /></label>
                     <button disabled={busy} className="rounded-xl bg-slate-900 text-white font-bold p-3 disabled:opacity-60">Issue Recovery Code</button>
                   </form>
                   {issuedResetCode && <div className="rounded-xl bg-amber-50 p-4 space-y-2"><p className="text-sm">Single-use code, valid for 15 minutes. Share directly with the verified patient.</p><code className="block break-all select-all">{issuedResetCode}</code><button className="text-sm underline" onClick={() => setIssuedResetCode("")}>Hide code</button></div>}
