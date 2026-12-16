@@ -116,6 +116,13 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON clinic.announcements TO mixmed_runtime;
 GRANT SELECT, INSERT, DELETE ON clinic.medical_records TO mixmed_runtime;
 GRANT SELECT, INSERT, UPDATE ON clinic.rate_limits TO mixmed_runtime;
 GRANT INSERT ON clinic.audit_logs TO mixmed_runtime;
+-- Only notification metadata is exposed to the runtime; security audit entries stay private.
+CREATE OR REPLACE VIEW clinic.notification_events WITH (security_barrier = true) AS
+SELECT id,actor_id,action,resource_type,resource_id,created_at FROM clinic.audit_logs
+WHERE action IN ('appointment.create','appointment.cancel','appointment.approve','appointment.decline',
+'appointment.suggest','appointment.status','appointment.complete','record.create','announcement.create','notification.read');
+GRANT SELECT ON clinic.notification_events TO mixmed_runtime;
+
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA clinic TO mixmed_runtime;
 REVOKE ALL ON ALL TABLES IN SCHEMA clinic FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA clinic FROM PUBLIC;

@@ -243,3 +243,12 @@ test('patient registration rejects missing fields, short passwords and impossibl
     assert.equal(calls.length, 0);
   }
 });
+
+test('appointment completion requires session findings and cannot bypass chart creation', async () => {
+  const staff = appointmentFixture('admin-console');
+  assert.equal((await staff.route.PATCH(jsonRequest({status:'Done'}), {params:Promise.resolve({id:'7'})})).status, 400);
+  const chart = recordFixture();
+  const response = await chart.route.POST(jsonRequest({patientId:5,appointmentId:7,markAppointmentDone:true,prescription:'test prescription only'}));
+  assert.equal(response.status,400);
+  assert.match((await response.json()).error,/findings/);
+});

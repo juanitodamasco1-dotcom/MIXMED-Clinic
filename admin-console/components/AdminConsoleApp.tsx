@@ -1,6 +1,7 @@
 "use client";
 
 import PasswordInput from "./PasswordInput";
+import NotificationBell from "./NotificationBell";
 
 import {
   useCallback,
@@ -304,7 +305,18 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
   function startChartFromAppointment(appt: AppointmentItem) {
     setRecPatientId(String(appt.patientId));
     setRecAppointmentId(String(appt.id));
-    setRecDiagnosis(appt.department);
+    setRecDiagnosis("");
+    setRecNotes("");
+    setRecPrescription("");
+    setRecBp("");
+    setRecTemp("");
+    setRecWeight("");
+    setRecFileName(null);
+    setRecFileMime(null);
+    setRecFileData(null);
+    setRecFileSizeKb(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    setRecMarkDone(true);
     setActiveTab("records");
   }
 
@@ -405,7 +417,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
         body: JSON.stringify({
           patientId: Number(recPatientId),
           appointmentId: recAppointmentId ? Number(recAppointmentId) : null,
-          markAppointmentDone: recMarkDone,
+          markAppointmentDone: Boolean(recAppointmentId) && recMarkDone,
           diagnosis: recDiagnosis,
           clinicalNotes: recNotes,
           prescription: recPrescription,
@@ -746,7 +758,8 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <NotificationBell />
                 <button
                   type="button"
                   onClick={handleManualRefresh}
@@ -1007,7 +1020,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                       <button
                         type="button"
                         disabled={busy || appt.status !== "Accepted"}
-                        onClick={() => updateAppointmentStatus(appt.id, "Done")}
+                        onClick={() => startChartFromAppointment(appt)}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-45 text-white px-3.5 py-2 text-xs font-bold transition cursor-pointer"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -1048,10 +1061,10 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                   </div>
                   <div>
                     <h2 className="text-lg font-extrabold text-slate-900">
-                      Add Medical Record
+                      {recAppointmentId ? `Record Visit Findings · Appointment #${recAppointmentId}` : "Add Medical Record"}
                     </h2>
                     <p className="text-xs text-slate-500">
-                      Log clinical findings, vitals, prescriptions &amp; lab files.
+                      Log clinical findings, vitals, prescriptions &amp; lab files. Saving also completes the linked visit when selected.
                     </p>
                   </div>
                 </div>
@@ -1227,7 +1240,7 @@ const [activeTab, setActiveTab] = useState<AdminTab>("appointments");
                       disabled={busy}
                       className="w-full rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-bold py-3 text-sm shadow-lg shadow-sky-600/20 transition cursor-pointer"
                     >
-                      {busy ? "Saving Record…" : "Save Medical Record"}
+                      {busy ? "Saving Record…" : recAppointmentId && recMarkDone ? "Save Findings & Complete Visit" : "Save Medical Record"}
                     </button>
                   </form>
                 )}

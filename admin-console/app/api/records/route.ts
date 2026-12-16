@@ -30,6 +30,7 @@ export async function POST(request: Request) {
       decodeAttachment(attachmentData, attachmentMime);
     }
     if (!diagnosis && !clinicalNotes && !prescription && !attachmentData) throw new InputError("Enter clinical findings, a diagnosis, a prescription, or attach a file.");
+    if (body.markAppointmentDone && !diagnosis && !clinicalNotes) throw new InputError("Record a diagnosis or session findings before completing the visit.");
     const { pool } = await getDb();
     const connection = await pool.getConnection();
     try {

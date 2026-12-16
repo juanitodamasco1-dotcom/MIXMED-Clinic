@@ -5,7 +5,7 @@ import type { ResultSetHeader } from "@/lib/db";
 import { getAuthenticatedStaff } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
-const ALLOWED_STATUSES = new Set(["Pending", "Accepted", "Done", "Cancelled"]);
+const ALLOWED_STATUSES = new Set(["Pending", "Accepted"]);
 
 export async function PATCH(
   request: Request,
@@ -41,8 +41,8 @@ export async function PATCH(
       const [res] = await connection.execute<ResultSetHeader>(
         suggesting
           ? `UPDATE clinic.appointments SET suggested_date = ?, suggested_time = ?, handled_by = ?, decline_reason = NULL WHERE id = ? AND status = 'Pending'`
-          : `UPDATE clinic.appointments SET status = ?, decline_reason = NULL, handled_by = ? WHERE id = ? AND suggested_date IS NULL AND ((status = 'Pending' AND ? = 'Accepted') OR (status = 'Accepted' AND ? = 'Done'))`,
-        suggesting ? [suggestedDate, suggestedTime, staff.id, apptId] : [status, staff.id, apptId, status, status]
+          : `UPDATE clinic.appointments SET status = ?, decline_reason = NULL, handled_by = ? WHERE id = ? AND suggested_date IS NULL AND status = 'Pending' AND ? = 'Accepted'`,
+        suggesting ? [suggestedDate, suggestedTime, staff.id, apptId] : [status, staff.id, apptId, status]
       );
 
       if (res.affectedRows === 0) {
