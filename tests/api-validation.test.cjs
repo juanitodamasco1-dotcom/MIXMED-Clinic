@@ -233,7 +233,7 @@ for (const options of [{ existing: true }, { race: true }]) test(`patient regist
   const { route, calls } = registrationFixture(options);
   const response = await route.POST(jsonRequest(registrationDetails));
   assert.equal(response.status, 409);
-  assert.match((await response.json()).error, /already exists/);
+  assert.match((await response.json()).error, /email address already exists/);
   assert.equal(calls.length, 0);
 });
 test('patient registration rejects missing fields, short passwords and impossible birthdates', async () => {

@@ -80,7 +80,7 @@ export async function POST(request: Request) {
     if (error instanceof InputError) return NextResponse.json({ error: error.message }, { status: error.status });
     if (typeof error === "object" && error !== null && "code" in error && error.code === "23505" &&
         "constraint" in error && error.constraint === "uq_users_email_role") {
-      return NextResponse.json({ error: "A patient account with this full name already exists." }, { status: 409 });
+      return NextResponse.json({ error: "A patient account with this email address already exists." }, { status: 409 });
     }
     console.error("Patient registration failed unexpectedly.");
     return NextResponse.json(
